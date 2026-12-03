@@ -11349,12 +11349,25 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 		mes "" + var_78 . var_84 + " " + var_423 . var_42 + "Ch\n‰r¥SP " + var_420 . var_42 + ""
 		return
 	}
-	if var_93 . var_163 = 7 {
+	if ( var_93 . var_163 = 7 ) {
 		if var_423 . var_42 > 0 {
 			var_84 = var_423 . var_42
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_422 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_422 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_422 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_423 . var_42 > 0 {
+			var_84 = var_423 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_252 . var_42 = 213 {
 		var_84 = var_422 . var_42
@@ -11595,6 +11608,19 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_401 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_401 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_401 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_403 . var_42 > 0 {
+			var_84 = var_403 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_253 . var_42 = 213 {
 		var_84 = var_401 . var_42
@@ -16907,6 +16933,19 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_98 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_98 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_98 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_99 . var_42 > 0 {
+			var_84 = var_99 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_95 . var_42 = 213 {
 		var_84 = var_98 . var_42
@@ -30324,6 +30363,19 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_192 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_192 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_192 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_212 . var_42 > 0 {
+			var_84 = var_212 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_85 . var_42 = 213 {
 		var_84 = var_192 . var_42
@@ -46773,6 +46825,19 @@ if var_ex = 1 {
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_share192 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_share192 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_share192 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_share212 . var_42 > 0 {
+			var_84 = var_share212 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_share85 . var_42 = 213 {
 		var_84 = var_share192 . var_42
