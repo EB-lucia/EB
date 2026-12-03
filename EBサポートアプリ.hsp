@@ -1,0 +1,1515 @@
+*start
+	#packopt name "EBサポートアプリ"
+	#packopt icon "icon_sup.ico"
+	#include "hspsock.as"
+	#include "hsp3util.as"
+	#uselib "toolbox.dll"
+	#func sgn _sgn 1
+	#func fontset _fontset 2
+	#func fontmes _fontmes 6
+	#func gset _gset 2
+	#func scopy _scopy 2
+	#func scopy_clip _scopy_clip 2
+	#func fopen _fopen $26
+	#func strload _strload 1
+	#func intload _intload 1
+	#func skip _skip 0
+	#func lineload _lineload 3
+	#func intsave _intsave 0
+	#func strsave _strsave 6
+	#func binsave _binsave 3
+	#func binload _binload 3
+	#func fclose _fclose $100
+	#func getbmpsize _getbmpsize $25
+	#func bmpload _bmpload $26
+	#func bmpload_pm _bmpload_pm $26
+	#func getpalette _getpalette $30
+	#pack "chr.bmp"
+	#pack "arts.dat"
+	#pack "magic.dat"
+
+	title "EBサポートアプリ"
+
+	screen 0, 640, 480, 1
+	bmppalette "chr.bmp"
+	buffer 2, 1920, 1120, 1
+	picload "chr.bmp", 1
+	bmppalette "chr.bmp"
+	buffer 5, 320, 240, 1
+	bmppalette "chr.bmp"
+	var_mode = 0
+	var_ex = 0
+	var_page = 0
+	sdim var_address, 1000
+	sdim var_data, 60000
+	sdim var_text, 30000
+	sdim var_name, 30
+	sdim var_search, 100
+	sdim var_result, 10000
+
+	
+	sdim var_salt, 16
+	notesel idcheck
+	noteload "id.txt"
+	noteget var_salt, 0
+	noteget var_shareid, 7
+	noteget var_exshareid, 8
+	sdim var_id, 16, 30
+	sdim var_zenid, 16
+	sdim var_nowid, 16
+	repeat 6
+		var_num1 = cnt + 1
+		noteget var_id . cnt, var_num1
+	loop
+	repeat 24
+		var_num1 = cnt + 9
+		var_num2 = cnt + 6
+		noteget var_id . var_num2, var_num1
+	loop
+	notesel idlist
+	repeat 30
+		noteadd var_id . cnt
+	loop
+	
+	if var_salt = "dat" {
+		fopen "salt.dat", 0
+		strload var_salt, 6, 133
+		fclose
+	}
+
+	sdim var_89, 256, 512
+	sdim var_90, 128, 512
+	dim var_91, 512
+	dim var_92, 512
+	dim var_93, 512
+	dim var_94, 512
+	dim var_95, 512
+	dim var_96, 512
+	dim var_97, 512
+	dim var_98, 512
+	dim var_99, 512
+	dim var_100, 512
+	dim var_101, 512
+	dim var_102, 512
+	dim var_209, 100
+	dim var_210, 100
+	dim var_211, 100
+	dim var_213, 600, 3
+	dim var_214, 600, 3
+	dim var_215, 600, 3
+	dim var_85, 600, 3
+	dim var_191, 600, 3
+	dim var_192, 600, 3
+	dim var_212, 600, 3
+	dim var_share213, 160, 3
+	dim var_share214, 160, 3
+	dim var_share215, 160, 3
+	dim var_share85, 160, 3
+	dim var_share191, 160, 3
+	dim var_share192, 160, 3
+	dim var_share212, 160, 3
+
+	sdim var_78, 30, 100
+	dim var_79, 100
+	notesel magiclist
+	noteload "magic.dat"
+	var_num1 = 7
+	repeat
+		if cnt = 0 : continue
+		noteget var_moji1, var_num1
+		var_78 . cnt = var_moji1
+		var_num1 + = 6
+		if var_num1 > notemax : break
+	loop
+	magiclist = ""
+	notesel magiclist
+	repeat 100
+		if cnt = 0 : noteadd ""
+		if var_78 . cnt ! "" : noteadd var_78 . cnt
+	loop
+
+	sdim var_128, 128, 200
+	repeat 200
+		var_128 . cnt = "" + cnt + ""
+	loop
+	var_128 . 1 = "北の草原"
+	var_128 . 2 = "フロウティア"
+	var_128 . 3 = "デュヌの祠"
+	var_128 . 4 = "北の草原"
+	var_128 . 5 = "ティラエルテンプル"
+	var_128 . 6 = "ディザルアム砂漠"
+	var_128 . 7 = "オアシス"
+	var_128 . 8 = "ディザルアム砂漠"
+	var_128 . 9 = "ラヴァ城"
+	var_128 . 10 = "ルメルトの樹海"
+	var_128 . 12 = "ザヴェラの村"
+	var_128 . 13 = "ザヴェラの住家"
+	var_128 . 14 = "死の草原ゴータム"
+	var_128 . 15 = "マッドグレイの祠"
+	var_128 . 16 = "ハーバル神殿跡"
+	var_128 . 17 = "アイスパーク"
+	var_128 . 18 = "記憶の塔"
+	var_128 . 20 = "ラパード"
+	var_128 . 21 = "ラパード酒場"
+	var_128 . 22 = "カジノ"
+	var_128 . 23 = "ラパード雑貨屋"
+	var_128 . 30 = "天界エア"
+	var_128 . 31 = "天界雑貨屋"
+	var_128 . 32 = "天界武具屋"
+	var_128 . 34 = "グランドゥーム"
+	var_128 . 35 = "ライヴシード"
+	var_128 . 36 = "グランドゥーム遺跡"
+	var_128 . 37 = "浮遊城エルモア"
+	var_128 . 38 = "エルモア神殿"
+	var_128 . 40 = "ヘルドライ"
+	var_128 . 41 = "ヘルドライ酒場"
+	var_128 . 42 = "アークリッド草原"
+	var_128 . 50 = "セイントレイル"
+	var_128 . 60 = "アークリッド"
+	var_128 . 70 = "アルゲイン砦"
+	var_128 . 71 = "ケイブミド砦"
+	var_128 . 72 = "ラヴェルズ砦"
+	var_128 . 79 = "フォボス"
+	var_128 . 80 = "アークリッド換金所"
+	var_128 . 81 = "アークリッド雑貨屋"
+	var_128 . 82 = "アークリッド酒場"
+	var_128 . 83 = "アークリッド鍛冶屋"
+	var_128 . 84 = "ディードショップ"
+	var_128 . 85 = "フロウティア魔法屋"
+	var_128 . 86 = "フロウティア換金所"
+	var_128 . 87 = "フロウティア雑貨屋"
+	var_128 . 88 = "フロウティア鍛冶屋"
+	var_128 . 89 = "フロウティア酒場"
+	var_128 . 99 = "マイハウス"
+	var_128 . 102 = "ヘルドライ酒場地下"
+	var_128 . 103 = "アークリッドギルド" 
+	var_128 . 110 = "アイスキャッスル"
+	var_128 . 111 = "アルアム王墓"
+	var_128 . 112 = "フラル鉱山坑道"
+	var_128 . 113 = "フラル鉱山山道"
+	var_128 . 114 = "フラル鉱山火口"
+	var_128 . 115 = "妖精郷ストミスト"
+	var_128 . 120 = "ｸﾞﾗﾝﾄﾞｩｰﾑ遺跡B1"
+	var_128 . 121 = "ｸﾞﾗﾝﾄﾞｩｰﾑ遺跡B2"
+	var_128 . 122 = "ｸﾞﾗﾝﾄﾞｩｰﾑ遺跡B3"
+
+	sdim var_arts, 128, 100
+	notesel artslist
+	noteload "arts.dat"
+	var_num1 = 7
+	repeat
+		if cnt = 0 : continue
+		noteget var_moji1, var_num1
+		var_arts . cnt = var_moji1
+		var_num1 + = 6
+		if var_num1 > notemax : break
+	loop
+	sdim var_120, 128, 30
+	sdim var_121, 128, 30
+	var_120 = "", "輝きの", "狂気の", "優しき", "心眠る", "灼熱の", "風の", "地獄の", "雷の", "揺らぎの", "震える", "邪悪な", "導かれし", "霞んだ", "愚かな", "時の", "幻の", "紅の", "涙の", "真紅の", "愚かな", "悪魔の", "天使の"
+	var_121 = "", "一振り", "風景", "月", "守護", "業火", "閃光", "灯火", "閃光", "蜃気楼", "霧", "戦火", "夢", "魂", "大空", "守護神", "番人", "想い", "洪水", "予感", "木漏れ日", "悲鳴", "翼"
+	dim var_122, 30
+	dim var_123, 30
+	dim var_124, 30
+	dim var_125, 30
+	dim var_126, 30
+	dim var_127, 30
+	var_122 = 0, 1, 2, 0, 1, 3, 0, 3, 2, 0, 1, 4, 4, 0, 0, 1, 1, 4, 2, 5, 0, 5, 5
+	var_124 = 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 2, 1, 4, 2, 5, 0, 5, 0
+	var_126 = 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 2, 0, 0, 0, 1, 2, 0, 1, 0, 0, 2, 1
+	var_123 = 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 2, 1, 3, 1, 3, 4
+	var_125 = 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 2, 2, 1, 0, 2, 1, 0
+	var_127 = 0, 0, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 0, 0, 1, 0, 0, 1, 2, 0, 1, 1, 0
+
+	sdim var_41, 64000
+	sdim var_42, 64000
+	sdim var_47, 64000
+	sdim var_51, 64000
+	sdim var_177, 64000
+	ipget
+	var_190 = refstr
+	var_619 = "www.fd-lucia.com"
+	var_72 = "/TMS/eb/iss.cgi?exmode"
+	gosub *label_067
+	var_num1 = instr(var_51, 0,"<7F>") + 4
+	var_51 = strmid(var_51, var_num1, 60000)
+	var_num1 = instr(var_51, 0,"<EE>") + 4
+	var_51 = strmid(var_51, 0, var_num1)
+	var_177 = var_51
+	notesel var_177
+	var_41 = notemax / 12
+	var_178 = 0
+	repeat var_41
+		var_42 = ""
+		noteget var_42, var_178
+		var_89 . cnt = var_42
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_90 . cnt = "" + var_42 + ""
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_90 . cnt + = "" + var_42 + "\n"
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_90 . cnt + = "" + var_42 + "\n"
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_91 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_92 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_94 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_93 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_101 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_96 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_97 . cnt = int(var_42)
+		var_178 + = 1
+		var_42 = ""
+		noteget var_42, var_178
+		var_102 . cnt = int(var_42)
+		var_178 + = 1
+	loop
+	
+	var_72 = "/TMS/eb/sharebox/boxload.cgi?" + var_shareid + "&" + var_salt
+	gosub *label_067
+	var_num1 = instr(var_51, 0, "<7F>")
+	var_num2 = instr(var_51, 0, "<EE>")
+	var_address = strmid(var_51, var_num1 + 4, var_num2 - var_num1 - 4)
+	if var_address ! "skip" {
+		var_72 = "/TMS/eb/sharebox/user/" + var_address + ".txt"
+		gosub *label_067
+		var_num1 = instr(var_51, 0, var_shareid)
+		var_data = strmid(var_51, var_num1, 60000)
+		var_num1 = 0
+		var_num2 = 0
+		var_num3 = 112 * 3
+		repeat
+			getstr var_moji1, var_data, var_num1, 38
+			var_num1 + = strsize
+			if var_moji1 = "<EE>" : break
+			if ( cnt > 1 ) & ( cnt < ( 2 + 784 ) ) {
+				if var_num2 = 0 : var_85 . var_num3 = int(var_moji1)
+				if var_num2 = 1 : var_191 . var_num3 = int(var_moji1)
+				if var_num2 = 2 : var_213 . var_num3 = int(var_moji1)
+				if var_num2 = 3 : var_214 . var_num3 = int(var_moji1)
+				if var_num2 = 4 : var_215 . var_num3 = int(var_moji1)
+				if var_num2 = 5 : var_192 . var_num3 = int(var_moji1)
+				if var_num2 = 6 : var_212 . var_num3 = int(var_moji1)
+				var_num2 + = 1
+				if var_num2 = 7 {
+					var_num2 = 0
+					var_num3 + = 1
+				}
+			}
+		loop
+	}
+	var_72 = "/TMS/eb/sharebox/boxload.cgi?" + var_exshareid + "&" + var_salt
+	gosub *label_067
+	var_num1 = instr(var_51, 0, "<7F>")
+	var_num2 = instr(var_51, 0, "<EE>")
+	var_address = strmid(var_51, var_num1 + 4, var_num2 - var_num1 - 4)
+	if var_address ! "skip" {
+		var_72 = "/TMS/eb/sharebox/user/" + var_address + ".txt"
+		gosub *label_067
+		var_num1 = instr(var_51, 0, var_exshareid)
+		var_data = strmid(var_51, var_num1, 60000)
+		var_num1 = 0
+		var_num2 = 0
+		var_num3 = 112 * 4
+		repeat
+			getstr var_moji1, var_data, var_num1, 38
+			var_num1 + = strsize
+			if var_moji1 = "<EE>" : break
+			if ( cnt > 1 ) & ( cnt < ( 2 + 784 ) ) {
+				if var_num2 = 0 : var_85 . var_num3 = int(var_moji1)
+				if var_num2 = 1 : var_191 . var_num3 = int(var_moji1)
+				if var_num2 = 2 : var_213 . var_num3 = int(var_moji1)
+				if var_num2 = 3 : var_214 . var_num3 = int(var_moji1)
+				if var_num2 = 4 : var_215 . var_num3 = int(var_moji1)
+				if var_num2 = 5 : var_192 . var_num3 = int(var_moji1)
+				if var_num2 = 6 : var_212 . var_num3 = int(var_moji1)
+				var_num2 + = 1
+				if var_num2 = 7 {
+					var_num2 = 0
+					var_num3 + = 1
+				}
+			}
+		loop
+	}
+	gosub *label_071
+*label_001
+	gsel 0
+	redraw 0
+	var_186 = mousex / 2
+	var_187 = mousey / 2
+	getkey var_167, 1
+	gsel 5
+	color 0, 0, 0
+	boxf 0, 0, 320, 240
+	gmode 2
+	pos 0, 0
+	font "ＭＳ　ゴシック", 10
+	color 255, 255, 255
+	mes "EBサポートアプリ"
+	pos 0, 12
+	gcopy 2, 832, 176, 64, 16
+	pos 16, 14
+	if var_mode = 1 : color 255, 0, 0
+	if var_mode ! 1 : color 255, 255, 255
+	mes "所持品"
+	pos 68, 12
+	gcopy 2, 832, 176, 64, 16
+	pos 84, 14
+	if var_mode = 2 : color 255, 0, 0
+	if var_mode ! 2 : color 255, 255, 255
+	mes "クエスト"
+	pos 136, 12
+	gcopy 2, 832, 176, 64, 16
+	pos 141, 14
+	if var_mode = 3 : color 255, 0, 0
+	if var_mode ! 3 : color 255, 255, 255
+	mes "アイテム捜索"
+
+	var_nowid = var_id . var_idbox
+	if var_nowid ! var_zenid {
+		if var_nowid ! "-" {
+			var_zenid = var_nowid
+			gosub *label_070
+		}
+	}
+	if var_mode = 1 {
+		pos 134, 44
+		mes var_name
+		pos 0, 60
+		gcopy 2, 400, 0, 32, 8 * 16
+		pos 32, 60
+		gcopy 2, 400 + 160 - 32, 0, 32, 8 * 16
+		pos 64, 60
+		gcopy 2, 400, 0, 160, 8 * 16
+		pos 248, 60
+		gcopy 2, 400, 0, 32, 8 * 16
+		pos 270, 60
+		gcopy 2, 400 + 160 - 48, 0, 48, 8 * 16
+		pos 184, 44
+		if var_ex = 0 : gcopy 2, 896, 176, 32, 16
+		if var_ex = 1 : gcopy 2, 928, 176, 32, 16
+		if var_ex = 1 : color 255, 0, 0
+		pos 188, 45
+		mes " E  X"
+		color 255, 255, 255
+		var_num1 = 0
+		var_num2 = 0
+		repeat 80
+			var_62 = cnt + ( var_page * 112 )
+			var_61 = var_85 . var_62
+			if var_61 = 0 : continue
+			pos 64 + ( var_num1 * 16 ), 60 + ( var_num2 * 16 )
+			if var_96 . var_61 < 111 : gcopy 2, 160 - 16 + ( var_96 . var_61 * 16 ), 128, 16, 16
+			if ( var_96 . var_61 > 110 ) & ( var_96 . var_61 < 231 ) : gcopy 2, ( ( var_96 . var_61 - 111 ) * 16 ), 496, 16, 16
+			if var_96 . var_61 > 230 : gcopy 2, ( ( var_96 . var_61 - 231 ) * 16 ), 848, 16, 16
+			if var_93 . var_61 = 7 {
+				var_num3 = var_212 . var_62
+				if var_num3 > 0 : color 255, 0, 255
+				if ( var_num3 = 1 ) | ( var_num3 = 2 ) | ( var_num3 = 29 ) | ( var_num3 = 32 ) : color 255, 0, 0
+				if ( var_num3 = 21 ) | ( var_num3 = 22 ) | ( var_num3 = 38 ) : color 50, 100, 255
+				if ( var_num3 = 3 ) | ( var_num3 = 4 ) | ( var_num3 = 20 ) | ( var_num3 = 31 ) | ( var_num3 = 35 ) : color 255, 255, 0
+				if ( var_num3 = 9 ) | ( var_num3 = 10 ) | ( var_num3 = 34 ) : color 0, 255, 0
+				mes "" + var_192 . var_62 + ""
+				color 255, 255, 255
+			}
+			if ( var_61 = 383 ) | ( var_61 = 384 ) | ( var_61 = 385 ) {
+				if var_61 = 383 : color 255, 214, 33 : mes "9"
+				if var_61 = 384 : color 255, 128, 0 : mes "27"
+				if var_61 = 385 : color 222, 16, 222 : mes "81"
+				color 255, 255, 255
+			}
+			if ( var_61 = 6 ) | ( var_61 = 8 ) | ( var_61 = 107 ) | ( var_61 = 108 ) | ( var_61 = 147 ) | ( var_61 = 328 ) | ( var_61 = 397 ) | ( var_61 = 398 ) {
+				if var_192 . var_62 > 0 {
+					pos 64 + ( var_num1 * 16 ) + 10, 60 + ( var_num2 * 16 ) + 8
+					color 128, 255, 255
+					var_num3 = var_192 . var_62 + 1
+					mes "" + var_num3 + ""
+					color 255, 255, 255
+				}
+			}
+			pos 64 + ( var_num1 * 16 ), 60 + ( var_num2 * 16 )
+			var_num1 + = 1
+			if var_num1 = 10 {
+				var_num1 = 0
+				var_num2 + = 1
+			}
+		loop
+		var_num1 = 0
+		var_num2 = 0
+		repeat 32
+			var_62 = cnt + 80 + ( var_page * 112 )
+			var_61 = var_85 . var_62
+			if var_61 = 0 : continue
+			pos 0 + ( var_num1 * 16 ), 60 + ( var_num2 * 16 )
+			if var_96 . var_61 < 111 : gcopy 2, 160 - 16 + ( var_96 . var_61 * 16 ), 128, 16, 16
+			if ( var_96 . var_61 > 110 ) & ( var_96 . var_61 < 231 ) : gcopy 2, ( ( var_96 . var_61 - 111 ) * 16 ), 496, 16, 16
+			if var_96 . var_61 > 230 : gcopy 2, ( ( var_96 . var_61 - 231 ) * 16 ), 848, 16, 16
+			if var_93 . var_61 = 7 {
+				var_num3 = var_212 . var_62
+				if var_num3 > 0 : color 255, 0, 255
+				if ( var_num3 = 1 ) | ( var_num3 = 2 ) | ( var_num3 = 29 ) | ( var_num3 = 32 ) : color 255, 0, 0
+				if ( var_num3 = 21 ) | ( var_num3 = 22 ) | ( var_num3 = 38 ) : color 50, 100, 255
+				if ( var_num3 = 3 ) | ( var_num3 = 4 ) | ( var_num3 = 20 ) | ( var_num3 = 31 ) | ( var_num3 = 35 ) : color 255, 255, 0
+				if ( var_num3 = 9 ) | ( var_num3 = 10 ) | ( var_num3 = 34 ) : color 0, 255, 0
+				mes "" + var_192 . var_62 + ""
+				color 255, 255, 255
+			}
+			if ( var_61 = 383 ) | ( var_61 = 384 ) | ( var_61 = 385 ) {
+				if var_61 = 383 : color 255, 214, 33 : mes "9"
+				if var_61 = 384 : color 255, 128, 0 : mes "27"
+				if var_61 = 385 : color 222, 16, 222 : mes "81"
+				color 255, 255, 255
+			}
+			if ( var_61 = 6 ) | ( var_61 = 8 ) | ( var_61 = 107 ) | ( var_61 = 108 ) | ( var_61 = 147 ) | ( var_61 = 328 ) | ( var_61 = 397 ) | ( var_61 = 398 ) {
+				if var_192 . var_62 > 0 {
+					pos 0 + ( var_num1 * 16 ) + 10, 60 + ( var_num2 * 16 ) + 8
+					color 128, 255, 255
+					var_num3 = var_192 . var_62 + 1
+					mes "" + var_num3 + ""
+					color 255, 255, 255
+				}
+			}
+			pos 0 + ( var_num1 * 16 ), 60 + ( var_num2 * 16 )
+			var_num1 + = 1
+			if var_num1 = 4 {
+				var_num1 = 0
+				var_num2 + = 1
+			}
+		loop
+		var_num1 = 0
+		var_num2 = 0
+		repeat 24
+			var_61 = var_95 . cnt
+			if var_61 = 0 : continue
+			pos 252 + ( var_num1 * 16 ), 64 + ( var_num2 * 16 )
+			if var_96 . var_61 < 111 : gcopy 2, 160 - 16 + ( var_96 . var_61 * 16 ), 128, 16, 16
+			if ( var_96 . var_61 > 110 ) & ( var_96 . var_61 < 231 ) : gcopy 2, ( ( var_96 . var_61 - 111 ) * 16 ), 496, 16, 16
+			if var_96 . var_61 > 230 : gcopy 2, ( ( var_96 . var_61 - 231 ) * 16 ), 848, 16, 16
+			if var_93 . var_61 = 7 {
+				var_num3 = var_99 . cnt
+				if var_num3 > 0 : color 255, 0, 255
+				if ( var_num3 = 1 ) | ( var_num3 = 2 ) | ( var_num3 = 29 ) | ( var_num3 = 32 ) : color 255, 0, 0
+				if ( var_num3 = 21 ) | ( var_num3 = 22 ) | ( var_num3 = 38 ) : color 50, 100, 255
+				if ( var_num3 = 3 ) | ( var_num3 = 4 ) | ( var_num3 = 20 ) | ( var_num3 = 31 ) | ( var_num3 = 35 ) : color 255, 255, 0
+				if ( var_num3 = 9 ) | ( var_num3 = 10 ) | ( var_num3 = 34 ) : color 0, 255, 0
+				mes "" + var_98 . cnt + ""
+				color 255, 255, 255
+			}
+			if ( var_61 = 383 ) | ( var_61 = 384 ) | ( var_61 = 385 ) {
+				if var_61 = 383 : color 255, 214, 33 : mes "9"
+				if var_61 = 384 : color 255, 128, 0 : mes "27"
+				if var_61 = 385 : color 222, 16, 222 : mes "81"
+				color 255, 255, 255
+			}
+			if ( var_61 = 6 ) | ( var_61 = 8 ) | ( var_61 = 107 ) | ( var_61 = 108 ) | ( var_61 = 147 ) | ( var_61 = 328 ) | ( var_61 = 397 ) | ( var_61 = 398 ) {
+				if var_98 . cnt > 0 {
+					pos 252 + ( var_num1 * 16 ) + 10, 64 + ( var_num2 * 16 ) + 8
+					color 128, 255, 255
+					var_num3 = var_98 . cnt + 1
+					mes "" + var_num3 + ""
+					color 255, 255, 255
+				}
+			}
+			pos 252 + ( var_num1 * 16 ), 64 + ( var_num2 * 16 )
+			var_num1 + = 1
+			if var_num1 = 4 {
+				var_num1 = 0
+				var_num2 + = 1
+			}
+		loop
+		if ( var_186 > 0 ) & ( var_186 < 64 ) {
+			if ( var_187 > 60 ) & ( var_187 < 188 ) {
+				var_num1 = ( var_186 ) / 16
+				var_num2 = ( var_187 - 60 ) / 16
+				var_num1 = var_num2 * 4 + var_num1
+				var_num2 = 79 + ( var_page * 112 )
+				repeat 32
+					var_num3 = cnt
+					var_num2 + = 1
+					repeat
+						if var_85 . var_num2 ! 0 : break
+						var_num2 + = 1
+						if var_num2 > ( var_page * 112 + 111 ) : break
+					loop
+					if var_num2 > ( var_page * 112 + 111 ) : break
+					if var_num3 < var_num1 : continue
+					break
+				loop
+				var_num1 = var_85 . var_num2
+				if var_num2 > ( var_page * 112 + 111 ) : var_num1 = 0
+				if var_num1 ! 0 {
+					pos 64, 60
+					gcopy 2, 272, 48, 112, 48
+					pos 68, 64
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 1 ) : color 255, 0, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 2 ) : color 50, 100, 255
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 3 ) : color 255, 255, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 4 ) : color 0, 255, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 = 100 ) : color 150, 150, 150
+					mes var_89 . var_num1
+					color 255, 255, 255
+					if var_93 . var_num1 = 1 {
+						var_mei1 = var_192 . var_num2
+						var_mei2 = var_212 . var_num2
+						var_moji1 = "【" + var_120 . var_mei1 + var_121 . var_mei2 + "】"
+						var_num3 = var_122 . var_mei1 + var_123 . var_mei2
+						var_num4 = var_124 . var_mei1 + var_125 . var_mei2
+						var_num5 = var_126 . var_mei1 + var_127 . var_mei2
+						if var_moji1 ! "【】" {
+							mes var_moji1
+							mes "AT" + var_num3 + "/DF" + var_num4 + "/SP" + var_num5 + ""
+						}
+					}
+					if var_93 . var_num1 = 5 {
+						var_num3 = var_213 . var_num2 / 4
+						var_num4 = var_214 . var_num2 / 4
+						var_num5 = var_215 . var_num2 / 4
+						mes "R " + var_num3 + "\nG " + var_num4 + "\nB " + var_num5 + ""
+					}
+					if var_93 . var_num1 = 7 {
+						var_num3 = var_192 . var_num2
+						mes "弾数" + str(var_num3)
+						var_num4 = var_212 . var_num2
+						if var_num4 > 0 : mes var_78 . var_num4
+					}
+					if var_93 . var_num1 = 9 {
+						mes "品質[" + var_192 . var_num2 + "]"
+					}
+					if ( var_num1 = 46 ) | ( var_num1 = 47 ) | ( var_num1 = 48 ) | ( var_num1 = 50 ) {
+						var_num3 = var_191 . var_num2
+						mes "" + str(var_num3) + "cm"
+					}
+					if var_num1 = 57 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						mes var_128 . var_num3 + "：" + str(var_num4)
+					}
+					if var_num1 = 171 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_78 . var_num3
+						mes var_moji1 + " " + var_num4 + "Ch\n詠唱SP " + var_num5 + ""
+					}
+					if var_num1 = 213 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_arts . var_num3
+						mes var_moji1 + "\nAT" + var_num4 + "/SP" + var_num5 + ""
+					}
+					if var_num1 = 369 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_arts . var_num3
+						mes var_moji1 + "\n" + str(var_num5) + "Ch/AT" + str(var_num4)
+					}
+					if var_num1 = 371 {
+						var_num3 = var_192 . var_num2
+						mes var_89 . var_num3
+					}
+					gosub *label_deed0
+				}
+			}
+		}
+		if ( var_186 > 64 ) & ( var_186 < 224 ) {
+			if ( var_187 > 60 ) & ( var_187 < 188 ) {
+				var_num1 = ( var_186 - 64 ) / 16
+				var_num2 = ( var_187 - 60 ) / 16
+				var_num1 = var_num2 * 10 + var_num1
+				var_num2 = -1 + ( var_page * 112 )
+				repeat 80
+					var_num3 = cnt
+					var_num2 + = 1
+					repeat
+						if var_85 . var_num2 ! 0 : break
+						var_num2 + = 1
+						if var_num2 > ( var_page * 112 + 79 ) : break
+					loop
+					if var_num2 > ( var_page * 112 + 79 ) : break
+					if var_num3 < var_num1 : continue
+					break
+				loop
+				var_num1 = var_85 . var_num2
+				if var_num2 > ( var_page * 112 + 79 ) : var_num1 = 0
+				if var_num1 ! 0 {
+					pos 216, 60
+					gcopy 2, 272, 48, 112, 48
+					pos 220, 64
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 1 ) : color 255, 0, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 2 ) : color 50, 100, 255
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 3 ) : color 255, 255, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 \ 10 = 4 ) : color 0, 255, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_213 . var_num2 = 100 ) : color 150, 150, 150
+					mes var_89 . var_num1
+					color 255, 255, 255
+					if var_93 . var_num1 = 1 {
+						var_mei1 = var_192 . var_num2
+						var_mei2 = var_212 . var_num2
+						var_moji1 = "【" + var_120 . var_mei1 + var_121 . var_mei2 + "】"
+						var_num3 = var_122 . var_mei1 + var_123 . var_mei2
+						var_num4 = var_124 . var_mei1 + var_125 . var_mei2
+						var_num5 = var_126 . var_mei1 + var_127 . var_mei2
+						if var_moji1 ! "【】" {
+							mes var_moji1
+							mes "AT" + var_num3 + "/DF" + var_num4 + "/SP" + var_num5 + ""
+						}
+					}
+					if var_93 . var_num1 = 5 {
+						var_num3 = var_213 . var_num2 / 4
+						var_num4 = var_214 . var_num2 / 4
+						var_num5 = var_215 . var_num2 / 4
+						mes "R " + var_num3 + "\nG " + var_num4 + "\nB " + var_num5 + ""
+					}
+					if var_93 . var_num1 = 7 {
+						var_num3 = var_192 . var_num2
+						mes "弾数" + str(var_num3)
+						var_num4 = var_212 . var_num2
+						if var_num4 > 0 : mes var_78 . var_num4
+					}
+					if var_93 . var_num1 = 9 {
+						mes "品質[" + var_192 . var_num2 + "]"
+					}
+					if ( var_num1 = 46 ) | ( var_num1 = 47 ) | ( var_num1 = 48 ) | ( var_num1 = 50 ) {
+						var_num3 = var_191 . var_num2
+						mes "" + str(var_num3) + "cm"
+					}
+					if var_num1 = 57 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						mes var_128 . var_num3 + "：" + str(var_num4)
+					}
+					if var_num1 = 171 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_78 . var_num3
+						mes var_moji1 + " " + var_num4 + "Ch\n詠唱SP " + var_num5 + ""
+					}
+					if var_num1 = 213 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_arts . var_num3
+						mes var_moji1 + "\nAT" + var_num4 + "/SP" + var_num5 + ""
+					}
+					if var_num1 = 369 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_arts . var_num3
+						mes var_moji1 + "\n" + str(var_num5) + "Ch/AT" + str(var_num4)
+					}
+					if var_num1 = 371 {
+						var_num3 = var_192 . var_num2
+						mes var_89 . var_num3
+					}
+					gosub *label_deed0
+				}
+			}
+		}
+		if ( var_186 > 248 ) & ( var_186 < 320 ) {
+			if ( var_187 > 60 ) & ( var_187 < 188 ) {
+				var_num1 = ( var_186 - 248 ) / 16
+				var_num2 = ( var_187 - 60 ) / 16
+				var_num1 = var_num2 * 4 + var_num1
+				var_num2 = -1
+				repeat 24
+					var_num3 = cnt
+					var_num2 + = 1
+					repeat
+						if var_95 . var_num2 ! 0 : break
+						var_num2 + = 1
+						if var_num2 > 23 : break
+					loop
+					if var_num2 > 23 : break
+					if var_num3 < var_num1 : continue
+					break
+				loop
+				var_num1 = var_95 . var_num2
+				if var_num2 > 23 : var_num1 = 0
+				if var_num1 ! 0 {
+					pos 130, 60
+					gcopy 2, 272, 48, 112, 48
+					pos 134, 64
+					if ( var_93 . var_num1 = 1 ) & ( var_209 . var_num2 \ 10 = 1 ) : color 255, 0, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_209 . var_num2 \ 10 = 2 ) : color 50, 100, 255
+					if ( var_93 . var_num1 = 1 ) & ( var_209 . var_num2 \ 10 = 3 ) : color 255, 255, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_209 . var_num2 \ 10 = 4 ) : color 0, 255, 0
+					if ( var_93 . var_num1 = 1 ) & ( var_209 . var_num2 = 100 ) : color 150, 150, 150
+					mes var_89 . var_num1
+					color 255, 255, 255
+					if var_93 . var_num1 = 1 {
+						var_mei1 = var_98 . var_num2
+						var_mei2 = var_99 . var_num2
+						var_moji1 = "【" + var_120 . var_mei1 + var_121 . var_mei2 + "】"
+						var_num3 = var_122 . var_mei1 + var_123 . var_mei2
+						var_num4 = var_124 . var_mei1 + var_125 . var_mei2
+						var_num5 = var_126 . var_mei1 + var_127 . var_mei2
+						if var_moji1 ! "【】" {
+							mes var_moji1
+							mes "AT" + var_num3 + "/DF" + var_num4 + "/SP" + var_num5 + ""
+						}
+					}
+					if var_93 . var_num1 = 5 {
+						var_num3 = var_209 . var_num2 / 4
+						var_num4 = var_210 . var_num2 / 4
+						var_num5 = var_211 . var_num2 / 4
+						mes "R " + var_num3 + "\nG " + var_num4 + "\nB " + var_num5 + ""
+					}
+					if var_93 . var_num1 = 7 {
+						var_num3 = var_98 . var_num2
+						mes "弾数" + str(var_num3)
+						var_num4 = var_99 . var_num2
+						if var_num4 > 0 : mes var_78 . var_num4
+					}
+					if var_93 . var_num1 = 9 {
+						mes "品質[" + var_98 . var_num2 + "]"
+					}
+					if ( var_num1 = 46 ) | ( var_num1 = 47 ) | ( var_num1 = 48 ) | ( var_num1 = 50 ) {
+						var_num3 = var_100 . var_num2
+						mes "" + str(var_num3) + "cm"
+					}
+					if var_num1 = 57 {
+						var_num3 = var_98 . var_num2
+						var_num4 = var_99 . var_num2
+						mes var_128 . var_num3 + "：" + str(var_num4)
+					}
+					if var_num1 = 171 {
+						var_num3 = var_98 . var_num2
+						var_num4 = var_99 . var_num2
+						var_num5 = var_100 . var_num2
+						var_moji1 = var_78 . var_num3
+						mes var_moji1 + " " + var_num4 + "Ch\n詠唱SP " + var_num5 + ""
+					}
+					if var_num1 = 213 {
+						var_num3 = var_98 . var_num2
+						var_num4 = var_99 . var_num2
+						var_num5 = var_100 . var_num2
+						var_moji1 = var_arts . var_num3
+						mes var_moji1 + "\nAT" + var_num4 + "/SP" + var_num5 + ""
+					}
+					if var_num1 = 369 {
+						var_num3 = var_192 . var_num2
+						var_num4 = var_212 . var_num2
+						var_num5 = var_191 . var_num2
+						var_moji1 = var_arts . var_num3
+						mes var_moji1 + "\n" + str(var_num5) + "Ch/AT" + str(var_num4)
+					}
+					if var_num1 = 371 {
+						var_num3 = var_192 . var_num2
+						mes var_89 . var_num3
+					}
+					gosub *label_deed0
+				}
+			}
+		}
+		pos 120, 194
+		mes "ページ"
+		if var_page = 0 : color 255, 0, 0
+		pos 100, 210
+		mes "1"
+		color 255, 255, 255
+		if var_page = 1 : color 255, 0, 0
+		pos 120, 210
+		mes "2"
+		color 255, 255, 255
+		if var_page = 2 : color 255, 0, 0
+		pos 140, 210
+		mes "3"
+		color 255, 255, 255
+		if var_page > 2 : color 255, 0, 0
+		pos 160, 210
+		mes "共有"
+		color 255, 255, 255
+		if ( var_167 = 1 ) & ( var_175 = 0 ) {
+			if ( var_186 > 100 ) & ( var_186 < 110 ) {
+				if ( var_187 > 210 ) & ( var_187 < 220 ) {
+					var_167 = 0
+					var_page = 0
+					var_175 = 15
+				}
+			}
+			if ( var_186 > 120 ) & ( var_186 < 130 ) {
+				if ( var_187 > 210 ) & ( var_187 < 220 ) {
+					var_167 = 0
+					var_page = 1
+					var_175 = 15
+				}
+			}
+			if ( var_186 > 140 ) & ( var_186 < 150 ) {
+				if ( var_187 > 210 ) & ( var_187 < 220 ) {
+					var_167 = 0
+					var_page = 2
+					var_175 = 15
+				}
+			}
+			if ( var_186 > 160 ) & ( var_186 < 180 ) {
+				if ( var_187 > 210 ) & ( var_187 < 220 ) {
+					var_167 = 0
+					if var_ex = 0 : var_page = 3
+					if var_ex = 1 : var_page = 4
+					var_175 = 15
+				}
+			}
+		}
+	}
+
+	if var_mode = 3 {
+		pos 184, 44
+		if var_ex = 0 : gcopy 2, 896, 176, 32, 16
+		if var_ex = 1 : gcopy 2, 928, 176, 32, 16
+		if var_ex = 1 : color 255, 0, 0
+		pos 188, 45
+		mes " E  X"
+	}
+
+	gsel 0
+	pos 0, 0
+	gzoom 640, 480, 5, 0, 0, 320, 240
+	
+	if ( var_mode = 2 ) & ( var_noquest = 0 ) {
+		color 255, 255, 255
+		pos 40, 70
+		font "ＭＳ　ゴシック", 20, 1
+		mes "[デイリー]"
+		font "ＭＳ　ゴシック", 14
+		notesel guild2
+		pos 20, 100
+		var_num1 = 0
+		repeat 7
+			noteget var_moji1, ( 14 * cnt ) + 1
+			if var_moji1 = "0" : var_num1 + = 1 :continue
+			color 255, 255, 0
+			mes "・" + var_moji1 + "\n"
+			noteget var_moji1, ( 14 * cnt ) + 3
+			noteget var_moji2, ( 14 * cnt ) + 4
+			noteget var_moji3, ( 14 * cnt ) + 5
+			noteget var_moji4, ( 14 * cnt ) + 6
+			noteget var_moji5, ( 14 * cnt ) + 7
+			if int(var_moji1) = 171 {
+				var_moji3 = "　" + var_78 . int(var_moji3)
+				var_moji4 = "　" + var_moji4 + "Ch"
+			}
+			if var_93 . int(var_moji1) = 1 {
+				if var_moji3 ! "0" : var_moji3 = "　AT" + var_moji3
+				if var_moji4 ! "0" : var_moji4 = "　DF" + var_moji4
+				if var_moji5 ! "0" : var_moji5 = "　SP" + var_moji5
+			}
+			if var_moji3 = "0" : var_moji3 = ""
+			if var_moji4 = "0" : var_moji4 = ""
+			if var_moji5 = "0" : var_moji5 = ""
+			var_moji1 = var_89 . int(var_moji1)
+			color 255, 255, 255
+			mes " → " + var_moji1 + var_moji3 + var_moji4 + var_moji5 + "　" + var_moji2 + "個\n"
+		loop
+		font "ＭＳ　ゴシック", 20, 1
+		if var_num1 = 7 {
+			pos 40, 200
+			mes "コンプリート！！"
+		}
+		pos 320, 70
+		mes "[ウィークリー]"
+		font "ＭＳ　ゴシック", 14
+		notesel guild3
+		pos 300, 100
+		var_num1 = 0
+		repeat 7
+			noteget var_moji1, ( 14 * cnt ) + 1
+			if var_moji1 = "0" : var_num1 + = 1 :continue
+			color 255, 255, 0
+			mes "・" + var_moji1 + "\n"
+			noteget var_moji1, ( 14 * cnt ) + 3
+			noteget var_moji2, ( 14 * cnt ) + 4
+			noteget var_moji3, ( 14 * cnt ) + 5
+			noteget var_moji4, ( 14 * cnt ) + 6
+			noteget var_moji5, ( 14 * cnt ) + 7
+			if int(var_moji1) = 171 {
+				var_moji3 = "　" + var_78 . int(var_moji3)
+				var_moji4 = "　" + var_moji4 + "Ch"
+			}
+			if var_93 . int(var_moji1) = 1 {
+				if var_moji3 ! "0" : var_moji3 = "　AT" + var_moji3
+				if var_moji4 ! "0" : var_moji4 = "　DF" + var_moji4
+				if var_moji5 ! "0" : var_moji5 = "　SP" + var_moji5
+			}
+			if var_moji3 = "0" : var_moji3 = ""
+			if var_moji4 = "0" : var_moji4 = ""
+			if var_moji5 = "0" : var_moji5 = ""
+			var_moji1 = var_89 . int(var_moji1)
+			color 255, 255, 255
+			mes " → " + var_moji1 + var_moji3 + var_moji4 + var_moji5 + "　" + var_moji2 + "個\n"
+		loop
+		font "ＭＳ　ゴシック", 20, 1
+		if var_num1 = 7 {
+			pos 320, 200
+			mes "コンプリート！！"
+		}
+		font "ＭＳ　ゴシック", 20
+	}
+	if ( var_mode = 2 ) & ( var_noquest = 1 ) {
+		color 255, 255, 255
+		pos 40, 200
+		font "ＭＳ　ゴシック", 20, 1
+		mes "クエストデータがありません。"
+	}
+	
+	
+	if var_mode = 3 {
+		font "ＭＳ　ゴシック", 16
+		color 255, 255, 255
+		pos 40, 100
+		mes "AT："
+		pos 110, 100
+		mes "DF："
+		pos 180, 100
+		mes "SP："
+		pos 40, 130
+		mes "CCの魔法："
+		pos 200, 130
+		mes "Ch："
+		pos 270, 130
+		mes "SP："
+	}
+
+	if ( var_167 = 1 ) & ( var_175 = 0 ) {
+		if ( var_186 > 0 ) & ( var_186 < 64 ) {
+			if ( var_187 > 12 ) & ( var_187 < 28 ) {
+				var_167 = 0
+				var_mode = 1
+				var_175 = 15
+				goto *label_002
+			}
+		}
+		if ( var_186 > 68 ) & ( var_186 < 132 ) {
+			if ( var_187 > 12 ) & ( var_187 < 28 ) {
+				var_167 = 0
+				var_mode = 2
+				var_175 = 15
+				goto *label_003
+			}
+		}
+		if ( var_186 > 136 ) & ( var_186 < 200 ) {
+			if ( var_187 > 12 ) & ( var_187 < 28 ) {
+				var_167 = 0
+				var_mode = 3
+				var_175 = 15
+				goto *label_004
+			}
+		}
+		if ( var_mode = 1 ) | ( var_mode = 3 ) {
+			if ( var_186 > 184 ) & ( var_186 < 216 ) {
+				if ( var_187 > 44 ) & ( var_187 < 60 ) {
+					var_167 = 0
+					var_ex + = 1
+					if var_page = 3 : var_page = 4
+					if var_ex = 2 {
+						var_ex = 0
+						if var_page = 4 : var_page = 3
+					}
+					gosub *label_070
+					var_175 = 15
+				}
+			}
+		}
+	}
+
+	redraw 1
+	if var_175 > 0 : var_175 - = 1
+	await 10
+	goto *label_001
+
+*label_002
+	gsel 0
+	clrobj
+	pos 500, 30
+	objsize 120, 24
+	combox var_idbox, 120, idlist
+	goto *label_001
+*label_003
+	gsel 0
+	clrobj
+	gosub *label_071
+	goto *label_001
+*label_004
+	gsel 0
+	clrobj
+	objsize 64, 24
+	pos 40, 70
+	input var_search, 150, 20
+	pos 200, 70
+	button goto "検索", *label_072
+	pos 40, 160
+	mesbox var_result, 400, 300, 0
+	pos 70, 100
+	input var_at, 30, 20
+	pos 140, 100
+	input var_df, 30, 20
+	pos 210, 100
+	input var_sp, 30, 20
+	pos 120, 130
+	combox var_cc, 100, magiclist
+	pos 230, 130
+	input var_ch, 30, 20
+	pos 300, 130
+	input var_ccsp, 30, 20
+	goto *label_001
+*label_067
+	sockopen 0, var_619, 80
+	if stat > 0 : end
+	sockput "GET " + var_72 + " HTTP/1.0\nUser-Agent: ebrowse" + var_190 + "\n\n", 0
+	if stat > 0 : end
+	var_51 = ""
+	var_244 = ""
+	var_624 = 0
+	var_625 = 0
+*label_068
+	await 1
+	sockget var_244, 64, 0
+	var_624 = peek ( var_244, 0 )
+	if var_624 = 0 {
+		goto *label_069
+	}
+	var_51 + = var_244
+	var_625 + = 64
+	if var_625 > 60000 {
+		dialog "受信サイズがオーバーしました。"
+		goto *label_069
+	}
+	goto *label_068
+*label_069
+	sockclose 0
+	return
+*label_070
+	if var_ex = 0 : var_72 = "/TMS/eb/human/load.cgi?" + var_nowid + "&" + var_salt + "&name"
+	if var_ex = 1 : var_72 = "/TMS/eb/extra/load.cgi?" + var_nowid + "&" + var_salt + "&name"
+	gosub *label_067
+	var_num1 = instr(var_51, 0, "<7F>")
+	var_num2 = instr(var_51, 0, "<EE>")
+	var_address = strmid(var_51, var_num1 + 4, var_num2 - var_num1 - 4)
+	if var_address = "None" : return
+	if var_ex = 0 : var_72 = "/TMS/eb/human/user/" + var_address + ".txt"
+	if var_ex = 1 : var_72 = "/TMS/eb/extra/user/" + var_address + ".txt"
+	gosub *label_067
+	var_num1 = instr(var_51, 0, var_nowid)
+	var_data = strmid(var_51, var_num1, 60000)
+	var_num1 = 0
+	var_num2 = 0
+	var_num3 = 0
+	repeat
+		getstr var_moji1, var_data, var_num1, 38
+		var_num1 + = strsize
+		if var_moji1 = "<EE>" : break
+		if cnt = 7 : var_name = var_moji1
+		if ( cnt > 81 ) & ( cnt < ( 82 + 168 ) ) {
+			if var_num2 = 0 : var_95 . var_num3 = int(var_moji1)
+			if var_num2 = 1 : var_100 . var_num3 = int(var_moji1)
+			if var_num2 = 2 : var_209 . var_num3 = int(var_moji1)
+			if var_num2 = 3 : var_210 . var_num3 = int(var_moji1)
+			if var_num2 = 4 : var_211 . var_num3 = int(var_moji1)
+			if var_num2 = 5 : var_98 . var_num3 = int(var_moji1)
+			if var_num2 = 6 : var_99 . var_num3 = int(var_moji1)
+			var_num2 + = 1
+			if var_num2 = 7 {
+				var_num2 = 0
+				var_num3 + = 1
+			}
+		}
+		if cnt = 250 {
+			var_num2 = 0
+			var_num3 = 0
+		}
+		if ( cnt > 249 ) & ( cnt < ( 250 + 560 ) ) {
+			if var_num2 = 0 : var_85 . var_num3 = int(var_moji1)
+			if var_num2 = 1 : var_191 . var_num3 = int(var_moji1)
+			if var_num2 = 2 : var_213 . var_num3 = int(var_moji1)
+			if var_num2 = 3 : var_214 . var_num3 = int(var_moji1)
+			if var_num2 = 4 : var_215 . var_num3 = int(var_moji1)
+			if var_num2 = 5 : var_192 . var_num3 = int(var_moji1)
+			if var_num2 = 6 : var_212 . var_num3 = int(var_moji1)
+			var_num2 + = 1
+			if var_num2 = 7 {
+				var_num2 = 0
+				var_num3 + = 1
+			}
+		}
+		if ( cnt > 822 ) & ( cnt < ( 823 + 224 ) ) {
+			if var_num2 = 0 : var_85 . var_num3 = int(var_moji1)
+			if var_num2 = 1 : var_191 . var_num3 = int(var_moji1)
+			if var_num2 = 2 : var_213 . var_num3 = int(var_moji1)
+			if var_num2 = 3 : var_214 . var_num3 = int(var_moji1)
+			if var_num2 = 4 : var_215 . var_num3 = int(var_moji1)
+			if var_num2 = 5 : var_192 . var_num3 = int(var_moji1)
+			if var_num2 = 6 : var_212 . var_num3 = int(var_moji1)
+			var_num2 + = 1
+			if var_num2 = 7 {
+				var_num2 = 0
+				var_num3 + = 1
+			}
+		}
+		if ( cnt > 1062 ) & ( cnt < ( 1063 + 1568 ) ) {
+			if var_num2 = 0 : var_85 . var_num3 = int(var_moji1)
+			if var_num2 = 1 : var_191 . var_num3 = int(var_moji1)
+			if var_num2 = 2 : var_213 . var_num3 = int(var_moji1)
+			if var_num2 = 3 : var_214 . var_num3 = int(var_moji1)
+			if var_num2 = 4 : var_215 . var_num3 = int(var_moji1)
+			if var_num2 = 5 : var_192 . var_num3 = int(var_moji1)
+			if var_num2 = 6 : var_212 . var_num3 = int(var_moji1)
+			var_num2 + = 1
+			if var_num2 = 7 {
+				var_num2 = 0
+				var_num3 + = 1
+			}
+		}
+	loop
+	return
+*label_071
+	exist "questdata.dat"
+	if strsize = -1 : var_noquest = 1
+	if strsize ! -1 {
+		var_moji1 = ""
+		var_moji2 = ""
+		fopen "questdata.dat", 0
+		repeat
+			strload var_moji1, var_num1, 133
+			if stat = 2 : break
+			var_moji2 = "" + var_moji2 + "" + var_moji1 + ""
+		loop
+		fclose
+		questdata = var_moji2
+		notesel questdata
+		repeat 7
+			noteget var_moji1, cnt + 1
+			var_guild2 . cnt = int(var_moji1)
+		loop
+		repeat 7
+			noteget var_moji1, cnt + 9
+			var_guild3 . cnt = int(var_moji1)
+		loop
+		var_num2 = 0
+		repeat 7
+			var_216 = var_guild2 . var_num2
+			if var_216 = 0 {
+				notesel guild2
+				repeat 14
+					noteadd "0"
+				loop
+			}
+			if var_216 > 0 {
+				var_72 = "/TMS/eb/event/quest.cgi?" + var_216 + ""
+				gosub *label_067
+				repeat
+					var_num3 = instr(var_51, 0, "<7D>")
+					if var_num3 = -1 : break
+					var_moji1 = strmid(var_51, 0, var_num3)
+					var_moji2 = strmid(var_51, var_num3 + 4, 30000)
+					var_51 = var_moji1 + "\n" + var_moji2
+				loop
+				var_num3 = instr(var_51, 0, "<7F>") + 4
+				var_num4 = instr(var_51, 0, "<EE>") - var_num3
+				var_text = strmid(var_51, var_num3, var_num4)
+				notesel guild2
+				noteadd var_text
+			}
+			var_num2 + = 1
+		loop
+		var_num2 = 0
+		repeat 7
+			var_216 = var_guild3 . var_num2
+			if var_216 = 0 {
+				notesel guild3
+				repeat 14
+					noteadd "0"
+				loop
+			}
+			if var_216 > 0 {
+				var_72 = "/TMS/eb/event/weekly.cgi?" + var_216 + ""
+				gosub *label_067
+				repeat
+					var_num3 = instr(var_51, 0, "<7D>")
+					if var_num3 = -1 : break
+					var_moji1 = strmid(var_51, 0, var_num3)
+					var_moji2 = strmid(var_51, var_num3 + 4, 30000)
+					var_51 = var_moji1 + "\n" + var_moji2
+				loop
+				var_num3 = instr(var_51, 0, "<7F>") + 4
+				var_num4 = instr(var_51, 0, "<EE>") - var_num3
+				var_text = strmid(var_51, var_num3, var_num4)
+				notesel guild3
+				noteadd var_text
+			}
+			var_num2 + = 1
+		loop
+	}
+	return
+*label_072
+	if var_search = "" : goto *label_001
+	var_result = "捜索中…"
+	objprm 2, var_result
+	var_result = ""
+	repeat 112
+		if var_ex = 0 : var_61 = cnt + ( 112 * 3 )
+		if var_ex = 1 : var_61 = cnt + ( 112 * 4 )
+		var_num1 = var_85 . var_61
+		var_moji1 = var_89 . var_num1
+		gosub *label_deed1
+		if instr(var_moji1, 0, var_search) = 0 {
+			var_moji2 = ""
+			if var_93 . var_num1 = 1 {
+				var_mei1 = var_192 . var_61
+				var_mei2 = var_212 . var_61
+				var_num3 = var_122 . var_mei1 + var_123 . var_mei2
+				var_num4 = var_124 . var_mei1 + var_125 . var_mei2
+				var_num5 = var_126 . var_mei1 + var_127 . var_mei2
+				if var_num3 < var_at : continue
+				if var_num4 < var_df : continue
+				if var_num5 < var_sp : continue
+				var_moji2 = str(var_num3) + str(var_num4) + str(var_num5)
+			}
+			if var_93 . var_num1 = 9 {
+				var_moji2 = "品質[" + var_192 . var_61 + "]"
+			}
+			if var_num1 = 171 {
+				var_num2 = var_192 . var_61
+				if ( var_num2 ! var_cc ) & ( var_cc ! 0 ) : continue
+				var_num3 = var_212 . var_61
+				var_num4 = var_191 . var_61
+				if var_num3 < var_ch : continue
+				if var_num4 < var_ccsp : continue
+				var_moji2 = var_78 . var_num2 + " " + str(var_num3) + "Ch/SP" + str(var_num4) 
+			}
+			if var_num1 = 213 {
+				var_num2 = var_192 . var_61
+				var_moji2 = var_arts . var_num2
+			}
+			if var_num1 = 369 {
+				var_num2 = var_192 . var_61
+				var_num3 = var_212 . var_61
+				var_num4 = var_191 . var_61
+				var_moji2 = var_arts . var_num2 + " " + str(var_num4) + "Ch/AT" + str(var_num3)
+			}
+			if var_num1 = 371 {
+				var_num2 = var_192 . var_61
+				var_moji2 = var_89 . var_num2
+			}
+			var_result = var_result + var_moji1 + " " + var_moji2 + "　共有倉庫\n" 
+		}
+	loop
+	var_zenid = "-"
+	repeat 30
+		var_nowid = var_id . cnt
+		if var_nowid = "-" : continue
+		if var_nowid = var_zenid : continue
+		var_zenid = var_nowid
+		gosub *label_070
+		repeat 24
+			var_61 = cnt
+			var_num1 = var_95 . var_61
+			var_moji1 = var_89 . var_num1
+			gosub *label_deed1
+			if instr(var_moji1, 0, var_search) = 0 {
+				var_moji2 = ""
+				if var_93 . var_num1 = 1 {
+					var_mei1 = var_98 . var_61
+					var_mei2 = var_99 . var_61
+					var_num3 = var_122 . var_mei1 + var_123 . var_mei2
+					var_num4 = var_124 . var_mei1 + var_125 . var_mei2
+					var_num5 = var_126 . var_mei1 + var_127 . var_mei2
+					if var_num3 < var_at : continue
+					if var_num4 < var_df : continue
+					if var_num5 < var_sp : continue
+					var_moji2 = str(var_num3) + str(var_num4) + str(var_num5)
+				}
+				if var_93 . var_num1 = 9 {
+					var_moji2 = "品質[" + var_98 . var_61 + "]"
+				}
+				if var_num1 = 171 {
+					var_num2 = var_98 . var_61
+					if ( var_num2 ! var_cc ) & ( var_cc ! 0 ) : continue
+					var_num3 = var_99 . var_61
+					var_num4 = var_100 . var_61
+					if var_num3 < var_ch : continue
+					if var_num4 < var_ccsp : continue
+					var_moji2 = var_78 . var_num2 + " " + str(var_num3) + "Ch/SP" + str(var_num4) 
+				}
+				if var_num1 = 213 {
+					var_num2 = var_98 . var_61
+					var_moji2 = var_arts . var_num2
+				}
+				if var_num1 = 369 {
+					var_num2 = var_98 . var_61
+					var_num3 = var_99 . var_61
+					var_num4 = var_100 . var_61
+					var_moji2 = var_arts . var_num2 + " " + str(var_num4) + "Ch/AT" + str(var_num3)
+				}
+				if var_num1 = 371 {
+					var_num2 = var_98 . var_61
+					var_moji2 = var_89 . var_num2
+				}
+				var_result = var_result + var_moji1 + " " + var_moji2 + "　" + var_name + "の所持品\n"
+			}
+		loop
+		repeat 336
+			var_61 = cnt
+			var_num1 = var_85 . var_61
+			var_moji1 = var_89 . var_num1
+			gosub *label_deed1
+			if instr(var_moji1, 0, var_search) = 0 {
+				var_moji2 = ""
+				if var_93 . var_num1 = 1 {
+					var_mei1 = var_192 . var_61
+					var_mei2 = var_212 . var_61
+					var_num3 = var_122 . var_mei1 + var_123 . var_mei2
+					var_num4 = var_124 . var_mei1 + var_125 . var_mei2
+					var_num5 = var_126 . var_mei1 + var_127 . var_mei2
+					if var_num3 < var_at : continue
+					if var_num4 < var_df : continue
+					if var_num5 < var_sp : continue
+					var_moji2 = str(var_num3) + str(var_num4) + str(var_num5)
+				}
+				if var_93 . var_num1 = 9 {
+					var_moji2 = "品質[" + var_192 . var_61 + "]"
+				}
+				if var_num1 = 171 {
+					var_num2 = var_192 . var_61
+					if ( var_num2 ! var_cc ) & ( var_cc ! 0 ) : continue
+					var_num3 = var_212 . var_61
+					var_num4 = var_191 . var_61
+					if var_num3 < var_ch : continue
+					if var_num4 < var_ccsp : continue
+					var_moji2 = var_78 . var_num2 + " " + str(var_num3) + "Ch/SP" + str(var_num4) 
+				}
+				if var_num1 = 213 {
+					var_num2 = var_192 . var_61
+					var_moji2 = var_arts . var_num2
+				}
+				if var_num1 = 369 {
+					var_num2 = var_192 . var_61
+					var_num3 = var_212 . var_61
+					var_num4 = var_191 . var_61
+					var_moji2 = var_arts . var_num2 + " " + str(var_num4) + "Ch/AT" + str(var_num3)
+				}
+				if var_num1 = 371 {
+					var_num2 = var_192 . var_61
+					var_moji2 = var_89 . var_num2
+				}
+				var_num2 = var_61 / 112 + 1
+				var_result = var_result + var_moji1 + " " + var_moji2 + "　" + var_name + "の倉庫" + str(var_num2) + "ページ目\n" 
+			}
+		loop
+		repeat 24
+			var_95 . cnt = 0
+			var_100 . cnt = 0
+			var_209 . cnt = 0
+			var_210 . cnt = 0
+			var_211 . cnt = 0
+			var_98 . cnt = 0
+			var_99 . cnt = 0
+		loop
+		repeat 336
+			var_85 . cnt = 0
+			var_191 . cnt = 0
+			var_213 . cnt = 0
+			var_214 . cnt = 0
+			var_215 . cnt = 0
+			var_192 . cnt = 0
+			var_212 . cnt = 0
+		loop
+	loop
+	if var_result = "" : var_result = "見つかりませんでした。"
+	objprm 2, var_result
+	goto *label_001
+*label_deed0
+	if var_num1 = 134 : mes "アイアンマテリアル"
+	if var_num1 = 268 : mes "アイアンマテリアル"
+	if var_num1 = 165 : mes "イチゴ"
+	if var_num1 = 269 : mes "イチゴ"
+	if var_num1 = 157 : mes "秘薬"
+	if var_num1 = 270 : mes "秘薬"
+	if var_num1 = 166 : mes "焼き魚"
+	if var_num1 = 271 : mes "焼き魚"
+	if var_num1 = 227 : mes "魚の缶詰"
+	if var_num1 = 272 : mes "魚の缶詰"
+	if var_num1 = 159 : mes "ランチプレート"
+	if var_num1 = 281 : mes "ランチプレート"
+	if var_num1 = 158 : mes "マイトポーション"
+	if var_num1 = 351 : mes "マイトポーション"
+	if var_num1 = 170 : mes "アースポーション"
+	if var_num1 = 352 : mes "アースポーション"
+	if var_num1 = 354 : mes "火薬"
+	if var_num1 = 355 : mes "火薬"
+	if var_num1 = 356 : mes "徹甲弾"
+	if var_num1 = 357 : mes "徹甲弾"
+	if var_num1 = 358 : mes "バーストポーション"
+	if var_num1 = 359 : mes "バーストポーション"
+	if var_num1 = 366 : mes "鉄のボルト"
+	if var_num1 = 367 : mes "鉄のボルト"
+	if var_num1 = 393 : mes "高速徹甲弾"
+	if var_num1 = 394 : mes "高速徹甲弾"
+	if var_num1 = 399 : mes "ヒールポーション"
+	if var_num1 = 400 : mes "ヒールポーション"
+	if var_num1 = 401 : mes "キュアポーション"
+	if var_num1 = 402 : mes "キュアポーション"
+	if var_num1 = 403 : mes "リジェネポーション"
+	if var_num1 = 404 : mes "リジェネポーション"
+	return
+*label_deed1
+	if var_num1 = 134 : var_moji1 = "アイアンマテリアルD"
+	if var_num1 = 268 : var_moji1 = "アイアンマテリアルD束"
+	if var_num1 = 165 : var_moji1 = "イチゴD"
+	if var_num1 = 269 : var_moji1 = "イチゴD束"
+	if var_num1 = 157 : var_moji1 = "秘薬D"
+	if var_num1 = 270 : var_moji1 = "秘薬D束"
+	if var_num1 = 166 : var_moji1 = "焼き魚D"
+	if var_num1 = 271 : var_moji1 = "焼き魚D束"
+	if var_num1 = 227 : var_moji1 = "魚の缶詰D"
+	if var_num1 = 272 : var_moji1 = "魚の缶詰D束"
+	if var_num1 = 159 : var_moji1 = "ランチプレートD"
+	if var_num1 = 281 : var_moji1 = "ランチプレートD束"
+	if var_num1 = 158 : var_moji1 = "マイトポーションD"
+	if var_num1 = 351 : var_moji1 = "マイトポーションD束"
+	if var_num1 = 170 : var_moji1 = "アースポーションD"
+	if var_num1 = 352 : var_moji1 = "アースポーションD束"
+	if var_num1 = 354 : var_moji1 = "火薬D"
+	if var_num1 = 355 : var_moji1 = "火薬D束"
+	if var_num1 = 356 : var_moji1 = "徹甲弾D"
+	if var_num1 = 357 : var_moji1 = "徹甲弾D束"
+	if var_num1 = 358 : var_moji1 = "バーストポーションD"
+	if var_num1 = 359 : var_moji1 = "バーストポーションD束"
+	if var_num1 = 366 : var_moji1 = "鉄ボルトD"
+	if var_num1 = 367 : var_moji1 = "鉄ボルトD束"
+	if var_num1 = 393 : var_moji1 = "高速徹甲弾D"
+	if var_num1 = 394 : var_moji1 = "高速徹甲弾D束"
+	if var_num1 = 399 : var_moji1 = "ヒールポーションD"
+	if var_num1 = 400 : var_moji1 = "ヒールポーションD束"
+	if var_num1 = 401 : var_moji1 = "キュアポーションD"
+	if var_num1 = 402 : var_moji1 = "キュアポーションD束"
+	if var_num1 = 403 : var_moji1 = "リジェネポーションD"
+	if var_num1 = 404 : var_moji1 = "リジェネポーションD束"
+	return

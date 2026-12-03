@@ -1,0 +1,284 @@
+*start
+	dim var_num1
+	dim var_num2
+	dim var_num3
+	sdim var_moji1, 1000
+	sdim var_moji2, 1000
+
+	sdim var_now, 1000
+	sdim var_up, 1000
+	sdim var_down, 1000
+	sdim var_right, 1000
+	sdim var_left, 1000
+	
+	dim var_x
+	dim var_y
+	sdim var_cell, 1000
+	sdim var_text, 60000
+	sdim var_map, 60000
+
+	var_x = 0
+	var_y = 0
+
+	notesel map
+	noteload "10/map.txt"
+	var_number = 0
+
+*label_1
+	cls
+	notesel map
+	noteget var_moji1, var_y
+	var_num1 = strlen(var_moji1)
+	var_now = strmid(var_moji1, var_x * 2, 2)
+	if var_now = "■" {
+		var_x + = 1
+		if var_x * 2 = var_num1 {
+			var_y + = 1
+			var_x = 0
+			if var_y > notemax : goto *label_2
+		}
+		goto *label_1
+	}
+	if var_x > 0 : var_left = strmid(var_moji1, var_x * 2 - 2, 2)
+	if var_x = 0 : var_left = "■"
+	if var_x < var_num1 : var_right = strmid(var_moji1, var_x * 2 + 2, 2)
+	if var_x = var_num1 : var_right = "■"
+	if var_y > 0 {
+		noteget var_moji1, var_y - 1
+		var_num1 = strlen(var_moji1)
+		if var_num1 >= var_x * 2 : var_up = strmid(var_moji1, var_x * 2, 2)
+		if var_num1 < var_x * 2 : var_up = "■"
+	}
+	if var_y = 0 : var_up = "■"
+	if var_y < notemax {
+		noteget var_moji1, var_y + 1
+		var_num1 = strlen(var_moji1)
+		if var_num1 >= var_x * 2 : var_down = strmid(var_moji1, var_x * 2, 2)
+		if var_num1 < var_x * 2 : var_down = "■"
+	}
+	if var_y = notemax : var_down = "■"
+
+*label_2
+	var_cell = ""
+	if var_x < 100 : var_cell = var_cell +  "0"
+	if var_x < 10 : var_cell = var_cell + "0"
+	var_cell = var_cell + str(var_x)
+	if var_y < 100 : var_cell = var_cell + "0"
+	if var_y < 10 : var_cell = var_cell + "0"
+	var_cell = var_cell + str(var_y)
+
+*label_3
+	exist "10/" + var_cell + ".txt"
+	pos 280, 20
+	if strsize = -1 {
+		mes "無"
+	}
+	if strsize > -1 {
+		mes "有"
+		notesel var_text
+		noteload "10/" + var_cell + ".txt"
+		noteget var_back, 1
+		noteget var_mist, 3
+		noteget var_music, 5
+		noteget var_up, 7
+		noteget var_down, 9
+		noteget var_left, 11
+		noteget var_right, 13
+		noteget var_get, 15
+		noteget var_en0, 17
+		noteget var_en1, 18
+		noteget var_en2, 19
+		noteget var_en3, 20
+		noteget var_en4, 21
+		noteget var_en5, 22
+		noteget var_en6, 23
+		noteget var_en7, 24
+		noteget var_en8, 25
+		noteget var_en9, 26
+		noteget var_lis0, 28
+		noteget var_lis1, 29
+		noteget var_lis2, 30
+		noteget var_lis3, 31
+		noteget var_lis4, 32
+		noteget var_lis5, 33
+		noteget var_lis6, 34
+		noteget var_lis7, 35
+		noteget var_lis8, 36
+		noteget var_lis9, 37
+	}
+	pos 20, 20
+	mes "X"
+	input var_x
+	pos 100, 20
+	mes "Y"
+	input var_y
+	pos 180, 20
+	mes "ファイル"
+	mesbox var_cell
+	pos 260, 40
+	button goto "移動", *label_1
+	pos 20, 80
+	mes "背景"
+	input var_back
+	pos 100, 80
+	mes "霧"
+	input var_mist
+	pos 180, 80
+	mes "音楽"
+	input var_music
+	
+	if var_up = "■" : var_up = "0"
+	if var_down = "■" : var_down = "0"
+	if var_left = "■" : var_left = "0"
+	if var_right = "■" : var_right = "0"
+	if var_up = "・" : var_up = "1"
+	if var_down = "・" : var_down = "1"
+	if var_left = "・" : var_left = "1"
+	if var_right = "・" : var_right = "1"
+	pos 20, 140
+	mes "上"
+	mesbox var_up
+	mes "下"
+	mesbox var_down
+	mes "左"
+	mesbox var_left
+	mes "右"
+	mesbox var_right
+	pos 20, 320
+	mes "敵占拠率"
+	input var_get
+	pos 20, 360
+	mes "占拠率増加"
+	input var_dayget
+	pos 20, 400
+	mes "危険度"
+	input var_danger
+	pos 100, 140
+	mes "敵"
+	input var_en0
+	input var_en1
+	input var_en2
+	input var_en3
+	input var_en4
+	input var_en5
+	input var_en6
+	input var_en7
+	input var_en8
+	input var_en9
+	pos 180, 140
+	mes "敵リスト"
+	input var_lis0
+	input var_lis1
+	input var_lis2
+	input var_lis3
+	input var_lis4
+	input var_lis5
+	input var_lis6
+	input var_lis7
+	input var_lis8
+	input var_lis9
+
+
+	pos 400, 300
+	button goto "↑", *label_5
+	pos 340, 340
+	button goto "←", *label_6
+	pos 460, 340
+	button goto "→", *label_7
+	pos 400, 380
+	button goto "↓", *label_8
+
+	pos 380, 250
+	objsize 100, 30
+	button goto "テキスト出力", *label_9
+	
+	var_map = ""
+	notesel map
+	noteget var_moji1, var_y - 3
+	var_map = var_map + var_moji1 + "\n"
+	noteget var_moji1, var_y - 2
+	var_map = var_map + var_moji1 + "\n"
+	noteget var_moji1, var_y - 1
+	var_map = var_map + var_moji1 + "\n"
+	noteget var_moji1, var_y
+	var_moji2 = strmid(var_moji1, var_x * 2 + 2, 100)
+	var_moji1 = strmid(var_moji1, 0, var_x * 2)
+	var_map = var_map + var_moji1 + "◇" + var_moji2 + "\n"
+	noteget var_moji1, var_y + 1
+	var_map = var_map + var_moji1 + "\n"
+	noteget var_moji1, var_y + 2
+	var_map = var_map + var_moji1 + "\n"
+	noteget var_moji1, var_y + 3
+	var_map = var_map + var_moji1 + "\n"
+
+	objmode 0
+	pos 360, 20
+	mesbox var_map, 200, 200, 12
+	objmode 1
+
+*label_4
+	wait 10
+	stop
+*label_5
+	if var_up = 0 : goto *label_1
+	var_y - = 1
+	goto *label_1
+*label_6
+	if var_left = 0 : goto *label_1
+	var_x - = 1
+	goto *label_1
+*label_7
+	if var_right = 0 : goto *label_1
+	var_x + = 1
+	goto *label_1
+*label_8
+	if var_down = 0 : goto *label_1
+	var_y + = 1
+	goto *label_1
+*label_9
+	var_text = ""
+	notesel var_text
+	noteadd "背景"
+	noteadd str(var_back)
+	noteadd "霧"
+	noteadd str(var_mist)
+	noteadd "音楽"
+	noteadd str(var_music)
+	noteadd "上"
+	noteadd str(var_up)
+	noteadd "下"
+	noteadd str(var_down)
+	noteadd "左"
+	noteadd str(var_left)
+	noteadd "右"
+	noteadd str(var_right)
+	noteadd "占拠率"
+	noteadd str(var_get)
+	noteadd "占拠率増加"
+	noteadd str(var_dayget)
+	noteadd "危険度"
+	noteadd str(var_danger)
+	noteadd "敵"
+	noteadd str(var_en0)
+	noteadd str(var_en1)
+	noteadd str(var_en2)
+	noteadd str(var_en3)
+	noteadd str(var_en4)
+	noteadd str(var_en5)
+	noteadd str(var_en6)
+	noteadd str(var_en7)
+	noteadd str(var_en8)
+	noteadd str(var_en9)
+	noteadd "敵リスト"
+	noteadd str(var_lis0)
+	noteadd str(var_lis1)
+	noteadd str(var_lis2)
+	noteadd str(var_lis3)
+	noteadd str(var_lis4)
+	noteadd str(var_lis5)
+	noteadd str(var_lis6)
+	noteadd str(var_lis7)
+	noteadd str(var_lis8)
+	noteadd str(var_lis9)
+	notesave "10/" + var_cell + ".txt"
+	goto *label_1

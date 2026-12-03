@@ -1,0 +1,43 @@
+#uselib "hspsock.dll"
+#func func_sockopen sockopen $0004
+#func func_sockclose sockclose $0000
+#func func_sockget sockget $0001
+#func func_sockgetc sockgetc $0001
+#func func_sockput sockput $0006
+#func func_sockputc sockputc $0002
+#func func_sockmake sockmake $0010
+#func func_sockgetb sockgetb $0001
+#func func_sockputb sockputb $0001
+#func func_ipget ipget $0010
+#func func_sockcheck sockcheck $0000
+#func func_sockwait sockwait $0010
+#func func_sockbye sockbye $0100
+
+dim var_001
+
+pos 50,50
+mes "確認したいポート番号"
+input var_001
+
+pos 50,100
+button goto "開始", *Label1
+
+stop
+
+*Label1
+
+func_sockmake 0, var_001
+
+pos 50,150
+mes "接続待機中…\n"
+
+repeat
+	func_sockwait 0
+	if stat = 0 : break
+	wait 10
+loop
+
+
+mes "着信を確認。"
+
+stop

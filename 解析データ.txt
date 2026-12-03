@@ -1,0 +1,684 @@
+*label_18
+	gsel 0
+	color 0, 0, 0
+	boxf 0, 0, 640, 480
+	color 255, 255, 255
+	objsize 128
+	var_1 = ""
+	var_2 = ""
+	pos 256, 180
+	mes "メールアドレス"
+	input var_1
+	mes "ボーナスパスワード"
+	input var_2
+	button "OK", * label_19
+	stop
+*label_19
+	clrobj
+	func_DSPLAY 59
+	color 0, 0, 0
+	boxf 0, 0, 640, 480
+	color 255, 255, 255
+	var_1 = "" + var_2 + "m" + var_1 + ""
+	int var_113
+	strlen var_113, var_1
+	bsave "bonus.dat", var_1, var_113
+	dialog "一度、ExorcismBreatheを終了させます。\n再度起動しなおしてください。"
+	end
+*label_17
+	if var_12 = 1 {
+		dialog "ボーナス認証をするので、インターネットに接続してください。\n準備ができたらＯＫをクリックしてください。"
+		str var_1
+		bload "bonus.dat", var_1
+		var_114 = 1
+		var_27 = "/TMS/eb/bonus/bonus.cgi?" + var_1 + "" + var_115 + "[" + var_60 + "][" + var_61 + "][" + var_62 + "]Lv" + var_89 + ""
+		var_27 = var_27 + "<7G>"
+		str var_1
+		sysinfo var_2, 34
+		var_27 = var_27 + "m" + var_1 + "_" + var_116 + "" + var_117 + "_DF_A1_E2_F1"
+		str var_1
+		func_ownip var_1
+		var_118 = var_1
+		var_117 = ""
+		gosub * label_20
+		var_27 = var_27 + "_" + var_117 + ""
+		gosub * label_21
+		var_119 = 30
+		int var_120
+		if var_120 = 1 {
+			var_12 = 2
+			str var_120
+			goto * label_22
+		}//←ここがボーナス処理のメイン部分
+		if var_120 ! 1 {
+			dialog "ボーナス認証できませんでした。"
+			var_12 = 0
+		}
+
+カンパした人専用のボーナス画面、Ctrlキーを押すと表示される。
+一度決定したあとbonus.datが作成され、それがあるとボーナス認証がされる。
+サーバーに接続し、ボーナスがOKならばキャラ数が増える処理をされる。
+
+
+
+	var_27 = "/TMS/eb/mmcount/ecnt.cgi?1"
+	gosub * label_21
+	var_119 = 30
+	var_120 = ""
+	var_114 = 1
+	var_143 = 1
+	var_27 = "/TMS/eb/check.txt"
+	gosub * label_21
+	var_119 = 30
+	if var_120 = "0" {
+		dialog "サーバーと正常に通信できませんでした。"
+		end
+	}
+	var_143 = 0
+	var_120 = ""
+	var_114 = 0
+	var_32 . 16 = var_89
+	var_120 = ""
+	int var_127
+	if var_127 < 100000 {
+		if var_126 = 0 {
+			str var_127
+			var_127 = "1" + var_127 + ""
+			wait 40
+			dialog "CharIDが変換されました。\nあなたのCharIDは" + var_127 + "になります。"
+		}
+キャラ作成部分、サーバーに繋げない場合はキャラが作成されない。
+
+
+	exist "" + windir + "\\system\\Msinfor95.dll"
+	if strsize > 0 {
+		gosub * label_43
+		var_114 = 1
+		var_27 = "/TMS/eb/get/logina.cgi?△通信エラー△" + var_115 + "_ID" + var_127 + "Lv" + var_89 + "" + var_128 + "" + var_8 + "" + var_129 + "<7G>m" + var_1 + "_" + var_116 + "" + var_117 + ""
+		gosub * label_21
+		gosub * label_44
+		wait 340
+		var_119 = 30
+		dialog "サーバーと正常に通信できませんでした。"
+		end
+	}
+	exist "" + windir + "\\system\\Msinfo95.dll"
+	if strsize > 0 {
+		gosub * label_43
+		var_114 = 1
+		var_27 = "/TMS/eb/get/logina.cgi?△通信エラー△" + var_115 + "_ID" + var_127 + "Lv" + var_89 + "" + var_128 + "" + var_8 + "" + var_129 + "<7G>m" + var_1 + "_" + var_116 + "" + var_117 + ""
+		gosub * label_21
+		gosub * label_44
+		wait 340
+		var_119 = 30
+		dialog "サーバーと正常に通信できませんでした。"
+		end
+	}
+	exist "" + windir + "\\system\\Comdlrg16.ocx"
+	if strsize > 0 {
+		gosub * label_43
+		var_114 = 1
+		var_27 = "/TMS/eb/get/logina.cgi?△通信エラー△" + var_115 + "_ID" + var_127 + "Lv" + var_89 + "" + var_128 + "" + var_8 + "" + var_129 + "<7G>m" + var_1 + "_" + var_116 + "" + var_117 + ""
+		gosub * label_21
+		gosub * label_44
+		wait 340
+		var_119 = 30
+		dialog "サーバーと正常に通信できませんでした。"
+		end
+	}
+	exist "" + windir + "\\system\\Pluginr16.ocx"
+	if strsize > 0 {
+		gosub * label_43
+		var_114 = 1
+		var_27 = "/TMS/eb/get/logina.cgi?△通信エラー△" + var_115 + "_ID" + var_127 + "Lv" + var_89 + "" + var_128 + "" + var_8 + "" + var_129 + "<7G>m" + var_1 + "_" + var_116 + "" + var_117 + ""
+		gosub * label_21
+		gosub * label_44
+		wait 340
+		var_119 = 30
+		dialog "サーバーと正常に通信できませんでした。"
+		end
+	}
+	exist "" + windir + "\\sysclient.ini"
+	if strsize > 0 {
+		gosub * label_43
+		var_114 = 1
+		var_27 = "/TMS/eb/get/logina.cgi?△通信エラー△" + var_115 + "_ID" + var_127 + "Lv" + var_89 + "" + var_128 + "" + var_8 + "" + var_129 + "<7G>m" + var_1 + "_" + var_116 + "" + var_117 + ""
+		gosub * label_21
+		gosub * label_44
+		wait 340
+		var_119 = 30
+		dialog "サーバーと正常に通信できませんでした。"
+		end
+	}
+チート確認用ファイル
+これがあると起動できなくなる
+
+
+	if var_127 < 100000 {
+		str var_127
+		var_114 = 1
+		var_27 = "/TMS/eb/get/logina.cgi?■エラー33■" + var_115 + "_ID" + var_127 + "Lv" + var_89 + ""
+		repeat 21
+			var_27 = var_27 + "S" + cnt + "(" + var_59 . cnt + ")"
+		loop
+		var_27 = var_27 + "<7G>"
+		gosub * label_21
+		dialog "エラー33"
+		end
+	}
+	str var_127
+	if var_115 = "" {
+		dialog "エラー31"
+		end
+	}
+	if var_115 = " " {
+		dialog "エラー32"
+		end
+	}
+サーバーにチェックしてエラーが出てend命令
+
+
+	mes "　　サーバー側最新Ver" + var_1 + "\n　　クライアント現在Ver141"
+サーバーのバージョンを表示
+
+
+	var_120 = var_127
+キャラのIDを作ったIDと同期
+
+35957
+			var_207 + = 5
+レベルアップで増えるスキルポイント量
+
+4434
+*label_132
+
+27278
+
+
+dialog "" + var_143 + "",1,"1"
+
+
+27053
+
+var_482
+dialog "" + var_482 + "",1,"1"
+
+var_177←セーブデータの中身
+dialog "" + var_177 + "",1,"01"
+
+		var_563 . var_42 = 10
+		var_332 . var_42 = 1
+		var_609 . var_42 = 7
+		var_610 . var_42 = 10
+		var_472 . var_42 = 28
+		var_473 . var_42 = 28
+		var_585 . var_42 = 5
+		var_577 . var_42 = 0
+		var_588 . var_42 = 2
+		rnd var_216, 150
+		var_469 . var_42 = var_216 + 32
+		rnd var_216, 80
+		var_470 . var_42 = 100 + var_216
+		rnd var_216, 7
+		var_589 . var_42 = 1 + var_216
+		var_590 . var_42 = 8
+		var_474 . var_42 = "ジェルスライム"
+
+var_563 . var_42
+var_332 . var_42	モンスターのグラフィック
+var_609 . var_42
+var_610 . var_42
+var_472 . var_42	モンスターのHP
+var_473 . var_42	モンスターのHP
+var_585 . var_42
+var_577 . var_42	モンスターの防御力
+var_588 . var_42
+var_590 . var_42	攻撃速度？
+var_474 . var_42	モンスターの名前
+
+
+var_406 . var_42	キャラクターの攻撃力？
+var_208			キャラクターの現在経験値量
+var_163 = ( ( ( var_145 + 1 ) / 2 ) * 100 )
+var_163			キャラクターの必要経験値量
+var_145			キャラクターのレベル
+		if var_145 = 500 {
+			pos var_69 + 72, var_70 + 9
+			color 255, 50, 50
+			mes "MaxLevel"
+		}
+var_133			キャラクターの現在HP
+var_350			キャラクターの最大HP
+var_139			キャラクターの現在MP
+var_140			キャラクターの最大MP
+var_135			キャラクターの現在ST
+var_136			キャラクターの最大ST
+var_42			キャラクターの防御力
+
+var_89.54=クリスタルソード
+var_90.54=装飾がほどこされた
+蒼く輝く半透明の剣
+
+var_91.54=19(攻撃力)
+var_92.54=0(防御力)	＝	var_92 . var_201
+var_94.54=16(攻撃速度)
+var_93.54=1(装備部分)
+var_101.54=8000(店の値段)
+var_96.54=18(アイテムグラフィック番号)
+var_97.54=3(戦闘グラフィック)
+var_102.54=1(振り方)
+
+var_112 . 1		ストレングスの値
+
+*label_106
+	var_350 = ( var_112 . 1 * 3 ) + 100
+	if var_112 . 1 < 100 {
+		var_350 + = 15
+	}
+	if var_112 . 1 < 150 {
+		var_350 + = 15
+	}
+	if var_112 . 1 < 200 {
+		var_350 + = 20
+	}
+	var_140 = ( var_112 . 3 / 2 ) + 5
+	var_136 = ( var_112 . 0 + ( var_112 . 0 / 2 ) ) + 100
+	return
+
+var_112 . 3		インテリジェンスの値
+
+
+～～～ここから(MP、STの自動回復処理～～～
+*label_212
+	if var_301 = 0 {
+		if var_305 = 0 {
+			if var_307 = 0 {
+				if var_306 = 0 {
+					var_159 = 0
+					var_165 = 0
+					if var_135 < var_136 {
+						if var_367 = 10 {
+							var_135 + = 1
+						}
+					}
+				}
+			}
+		}
+	}
+	var_542 + = 1
+	if var_139 < var_140 {
+		if var_542 > ( ( 600 - ( var_112 . 17 * 2 ) ) + 17 ) {
+			var_139 + = 1
+			var_542 = 0
+			if var_153 > 0 {
+				var_139 + = 2
+			}
+			if ( var_142 = 82 ) | ( var_142 = 106 ) | ( var_142 = 120 ) {
+				var_139 + = 1
+				if ( var_301 = 0 ) & ( var_305 = 0 ) & ( var_307 = 0 ) & ( var_306 = 0 ) {
+					var_139 + = 1
+				}
+			}
+		}
+	}
+	return
+～～～ここまで～～～
+var_112 . 0			ダッシュ
+var_112 . 1			ストレングス
+var_112 . 2			アジリティ
+var_112 . 3			インテリジェンス
+var_112 . 4			フィッシング
+var_112 . 5			ウェポンソード
+var_112 . 6			クロウコンバット
+var_112 . 7			フェンシング
+var_112 . 8			ストラテジー
+var_112 . 9			タクティクス
+var_112 . 10			グランドタクティクス
+var_112 . 11			シールドディフェンス
+var_112 . 12			セルフヒール
+var_112 . 13			レジストマジック
+var_112 . 14			グランドレジスト
+var_112 . 15			マジックアビリティ
+var_112 . 16			ミステリアスチャーム
+var_112 . 17			サイコロジー
+var_112 . 18			ブラックスミス
+var_112 . 19			ホワイトコーディネート
+var_112 . 20			ブラックコーディネート
+var_112 . 21			インスクリプション
+var_112 . 22			クッキング
+var_112 . 23			ソーイング
+
+		if var_378 = 1 {
+			pos 165, 2
+			mes "　自動リロード"
+		}
+
+var_232		自動リロード、ON or OFFのフラグ管理
+
+var_146		チャット欄に入力した文字
+var_312		倉庫のお金
+var_68		所持金
+*label_249	倉庫の処理
+*label_416	倉庫の処理2
+
+var_91.54=19(攻撃力)
+var_92.54=0(防御力)	＝	var_92 . var_201
+var_94.54=16(攻撃速度)
+var_93.54=1(装備部分)
+var_101.54=8000(店の値段)
+var_96.54=18(アイテムグラフィック番号)
+var_97.54=3(戦闘グラフィック)
+var_102.54=1(振り方)
+
+				var_95 . var_41 = var_253 . var_268
+				var_209 . var_41 = var_393 . var_268
+				var_210 . var_41 = var_395 . var_268
+				var_211 . var_41 = var_397 . var_268
+				var_100 . var_41 = var_399 . var_268
+				var_98 . var_41 = var_401 . var_268
+				var_99 . var_41 = var_403 . var_268
+
+var_609 . var_42		敵の経験値
+
+
+	var_615 = var_225	//経験値が入った後のこの処理で
+	var_616 = var_226	//動かずに倒した時に経験値が入らないようにする。
+
+	var_615 = var_225 + 1	//経験値が入った後のこの処理で
+	var_616 = var_226 + 1	//動かずに倒した時に経験値が入らないようにするのを防止
+
+var_174		キャラクターデータ(bsaveのときに使用)
+*label_814	//キャラクターの能力値を読み込む処理
+var_142		装備している武器
+var_95 . var_42	持っているアイテムのID
+
+	var_209 . 0	//手持ち1番目の染め具合(赤)
+	var_210 . 0	//手持ち1番目の染め具合(青)
+	var_211 . 0	//手持ち1番目の染め具合(緑)
+	var_428		//染めバケツの色(赤)
+	var_429		//染めバケツの色(青)
+	var_430		//染めバケツの色(緑)
+
+*label_503		//パレットのRGBを変更する処理関連はここ
+
+～～～ここから手持ちのアイテム処理～～～
+*label_521		//後で解析する必要あり
+	repeat 24
+		if var_95 . cnt = 0 {
+			int var_163
+			var_163 = cnt + 1
+			var_95 . cnt = var_95 . var_163
+			var_100 . cnt = var_100 . var_163
+			var_98 . cnt = var_98 . var_163
+			var_99 . cnt = var_99 . var_163
+			var_209 . cnt = var_209 . var_163
+			var_210 . cnt = var_210 . var_163
+			var_211 . cnt = var_211 . var_163
+			var_95 . var_163 = 0
+			var_100 . var_163 = 0
+			var_98 . var_163 = 0
+			var_99 . var_163 = 0
+			var_209 . var_163 = 0
+			var_210 . var_163 = 0
+			var_211 . var_163 = 0
+		}
+	loop
+	return
+～～～ここまで～～～
+
+～～～アイテムボックスにアイテムを入れるときの処理～～～
+*label_549		//アイテムボックスにアイテムを入れるときの処理
+	if var_62 ! 2 {
+		repeat 80
+			var_61 = cnt
+			if var_85 . var_61 = 0 {
+				var_213 . var_61 = var_209 . var_42
+				var_214 . var_61 = var_210 . var_42
+				var_215 . var_61 = var_211 . var_42
+				var_85 . var_61 = var_95 . var_42
+				var_191 . var_61 = var_100 . var_42
+				var_192 . var_61 = var_98 . var_42
+				var_212 . var_61 = var_99 . var_42
+				var_95 . var_42 = 0
+				var_209 . var_42 = 0
+				var_211 . var_42 = 0
+				var_210 . var_42 = 0
+				func_DSPLAY 17
+				break
+			}
+		loop
+	}
+	if var_62 = 2 {		//ボーナス特典が付いているとき、おまけBOXも使える
+		repeat 112
+			var_61 = cnt
+			if var_85 . var_61 = 0 {
+				var_213 . var_61 = var_209 . var_42
+				var_214 . var_61 = var_210 . var_42
+				var_215 . var_61 = var_211 . var_42
+				var_85 . var_61 = var_95 . var_42
+				var_191 . var_61 = var_100 . var_42
+				var_192 . var_61 = var_98 . var_42
+				var_212 . var_61 = var_99 . var_42
+				var_95 . var_42 = 0
+				var_209 . var_42 = 0
+				var_211 . var_42 = 0
+				var_210 . var_42 = 0
+				func_DSPLAY 17
+				break
+			}
+		loop
+	}
+	var_175 = 10
+	return
+～～～ここまで～～～
+
+*label_737			//アイテムボックスからアイテムを引き出す時の処理
+	repeat 24
+		var_61 = cnt
+		if var_95 . var_61 = 0 {
+			var_209 . var_61 = var_213 . var_42
+			var_210 . var_61 = var_214 . var_42
+			var_211 . var_61 = var_215 . var_42
+			var_95 . var_61 = var_85 . var_42
+			var_100 . var_61 = var_191 . var_42
+			var_98 . var_61 = var_192 . var_42
+			var_99 . var_61 = var_212 . var_42
+			var_85 . var_42 = 0
+			func_DSPLAY 17
+			break
+		}
+	loop
+	var_175 = 10
+	return
+
+
+*label_814	//キャラクターの情報(能力、ID、アイテム、ボックス)を読み込む処理
+↑重要！
+
+
+*label_794	//var_47に全ての情報(能力、ID、アイテム、ボックス)を詰め込む処理
+
+*label_337		//鍛冶の処理
+
+0 なし 1 輝きの 2 狂気の 3 優しき 4 心眠る 5 灼熱の 6 風の 7 地獄の 
+8 雷の 9 揺らぎの 10 震える 11 邪悪な 12 導かれし 13 霞んだ 14 愚かな 
+15 時の 16 幻の 17 紅の 18 涙の 19 真紅の 20 愚かな 21 悪魔の 22 天使の 
+
+0 なし 1 一振り 2 風景 3 月 4 守護 5 業火 6 閃光（１）7 灯火 
+8 閃光（２）9 蜃気楼 10 霧 11 戦火 12 夢 13 魂 14 大空 15 守護神 
+16 番人 17 想い 18 洪水 19 予感 20 木漏れ日 21 悲鳴 22 翼 
+
+
+*label_427					//アイテム購入の際に何が表示されるかの処理
+
+		var_431 . cnt = 0	//アイテムIDを初期化
+		var_432 . cnt = 0	//アイテム購入数を初期化
+
+var_61					//"map" + var_61 + ""の読みこみで一瞬だけmap.datの番号に
+
+var_224					//今居るマップのIDを入れる
+
+	if var_189 = 9999 {		//マップ移動判定(9999)があると、var_228の値が
+		var_61 = var_228	//マップ読みこみ用のIDと
+		var_224 = var_228	//現在マップIDとして代入される
+		var_189 = 0
+	}
+
+	if var_144 = 7 {			//マップ左右データが7(GM降臨の質問広場)の時
+		if var_224 = 2 {			//場所がフロウティアの場合
+			if var_226 < 93 {		//キャラのY座標
+				if var_225 < 88 {	//キャラのX座標
+					if var_167 = 1 {
+						if var_175 = 0 {
+							var_278 = "　　　　　質問広場"
+							var_279 = 10
+						}
+					}
+				}
+			}
+		}
+	}
+
+7,0,				//読みこむback7.bmpの7の部分、数字データ
+3,0,
+4,0,
+15,0,
+18,0,
+17,0,
+33,0,
+71,0,
+g,1,62,84,1,0,48,160,1		//1が北の草原
+g,2,174,84,99,2,110,156,1	//99がマイハウスだが、関係性が不明
+g,3,126,84,89,1,110,156,1	//89が酒場
+g,4,74,84,88,1,110,156,1	//88が鍛冶屋
+g,5,105,84,87,0,110,156,1
+g,6,74,84,86,3,110,156,1
+g,7,74,84,85,6,110,156,1
+g,8,136,86,22,6,112,162,1,0
+m,0				//鳴らす音楽、midi
+n,　　　　フロウティア		//nの場合はマップネーム表示処理
+
+
+m,18
+f,3				//fがある場合はフォグ(霧)の表示
+n,　　 　　　記憶の地
+
+*label_716			//マップ.datを変数に順に埋めていく処理
+
+g,1の1が、そのマップを一番左から読みこんだ時のマップ番号
+var_605 . var_602が「どのマップ番号」g,○にワープゲートがあるか、の数字
+
+g,1,62,84,1,0,48,160,1		//g,1を覗いた,から順に下の変数に代入されていく
+62	var_603 . var_602	//pos命令で使われるX座標、ワープゲートの位置？
+84	var_604 . var_602	//pos命令で使われるX座標、ワープゲートの位置？
+1	var_331 . var_602	//ワープゲートの移動先
+0	var_605 . var_602	//「どのマップ番号」g,○にワープゲートがあるか
+48	var_606 . var_602	//ワープした後のX座標？
+160	var_607 . var_602	//ワープした後のY座標？
+1	var_460 . var_602	//？
+	var_608 . var_602	//？
+
+	var_229 = var_608 . cnt
+	var_230 = var_606 . cnt
+	var_231 = var_607 . cnt
+
+6,
+g,1,120,192,2,0,120,100,1,1	//120,192の位置が鍛冶屋のNPC(右)と一致しているが…関係性？
+m,19
+n,　　　　　　酒場
+
+11,
+g,1,120,192,2,0,70,94,1,1
+n,　　　　　　鍛冶屋
+
+var_226		//キャラのY座標
+var_225		//キャラのX座標
+var_144		//マップの左右番号
+var_224		//マップの現在ID
+var_167		//クリックしているかどうか(0でしてない、1でしている)1にすると押しっぱなし
+var_300		//染めバケツを開いているかどうか(0で閉じる、1で開く)
+var_330		//アイテムボックスを開いているかどうか(0で閉じる、1で開く)
+
+
+	if var_330 = 1 {
+		goto * label_549
+	}
+
+
+if var_146 = "itembox" {	//itemboxと入力するとアイテムボックスがどこでも開けるように
+	var_330 = 1
+	func_DSPLAY 16
+}
+
+*label_206			//マップの中でNPCに話しかけた時の処理
+
+*label_427					//アイテム購入の際に何が表示されるかの処理
+	repeat 10
+		var_431 . cnt = 0	//アイテムIDを初期化
+		var_432 . cnt = 0	//アイテム購入数を初期化
+	loop
+	var_291 = 0
+	var_431 . 0 = 3			//パン
+	var_431 . 1 = 18		//フランスパン
+	var_431 . 2 = 19		//調理肉
+	var_431 . 3 = 20		//ワイン
+	var_431 . 4 = 6
+	var_431 . 5 = 7
+	var_431 . 6 = 8
+	return
+
+
+	mes " 同期" + var_42 + ""
+	if var_296 = 1 {
+		if var_153 = 1 {
+			pos 0, 0
+			mes "[サーバー]"
+		}
+	}
+	if var_296 = 1 {
+		if var_153 = 2 {
+			pos 0, 0
+			mes "[援護クライアント]"
+		}
+	}
+
+
+*label_337		//鍛冶の処理
+int var_216
+rnd var_216, 15
+if var_112 . 18 > 200 {
+	rnd var_216, 5
+}
+if var_112 . 18 > 299 {
+	rnd var_216, 2
+}
+if var_95 . 0 = 67 {		//バッグの1番目にアイアンマテリアルがある時
+	if var_95 . 1 = 68 {		//バッグの2番目に赤の精霊魂がある時
+		if var_95 . 2 = 34 {		//バッグの3番目にブロードソード
+			if var_112 . 18 > 170 {			//鍛冶スキルが170よりも上の時
+				if var_216 = 1 {		//var_216が1の時に鍛冶成功
+					var_95 . 0 = 64	//赤の精霊剣の完成
+					var_95 . 1 = 0		//バッグ2番目のアイテムIDをゼロに
+					var_95 . 2 = 0		//バッグ3番目のアイテムIDをゼロに
+					var_100 . 0 = 0
+					var_98 . 0 = 0
+					var_99 . 0 = 0
+					func_DSPLAY 11		//作成完了の音を鳴らす
+					rnd var_216, 4		//ランダム要素で次のラベルへ
+					gosub * label_338	//レベルアップするかどうかの処理
+				}
+			}
+		}
+	}
+}
+
+
+	func__fopen "data3.dat",1	//,1がついていると、ロード時に
+					//セーブデータを初期化してからオープンの処理になる
+
+
+	if var_47 ! "" : func__fopen "data4.dat", 1		//空セーブ防止
+	int var_83
+	strlen var_83, var_47
+	if var_47 ! "" : func__strsave var_47, var_83, 133	//空セーブ防止
+	if var_47 ! "" : func__fclose				//空セーブ防止

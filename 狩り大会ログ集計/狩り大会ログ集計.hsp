@@ -1,0 +1,199 @@
+*start
+	dim var_num1
+	dim var_num2
+	dim var_num3
+	sdim var_moji1, 100
+	sdim var_moji2, 100
+	dim var_count
+	dim var_max
+	sdim player, 32000
+	sdim log, 64000
+	sdim result, 64000
+	sdim var_name, 20, 100
+	sdim var_id, 10, 100
+	sdim var_enemy, 20, 100
+	dim var_beat, 100
+	sdim var_drop, 10000, 100
+	dim var_enemyid
+	dim var_coin
+	dim var_nextid
+
+	var_enemy . 1 = "ジェルスライム"
+	var_enemy . 2 = "リザードマン"
+	var_enemy . 3 = "リザードナイト"
+	var_enemy . 4 = "エンジェルコープス"
+	var_enemy . 5 = "ナイトオブヴァイス"
+	var_enemy . 6 = "ジェムスライム"
+	var_enemy . 7 = "ラヴァスライム"
+	var_enemy . 8 = "ディープリザード"
+	var_enemy . 9 = "デュヌスネイク"
+	var_enemy . 10 = "デュヌスネイクロード"
+	var_enemy . 11 = "ティラエルコープス"
+	var_enemy . 12 = "デザートオーク"
+	var_enemy . 13 = "デザートオークロード"
+	var_enemy . 14 = "フォグビー"
+	var_enemy . 15 = "フォグビーロード"
+	var_enemy . 16 = "ラヴァスネイク"
+	var_enemy . 17 = "ナイトオブエビル"
+	var_enemy . 18 = "スモークビー"
+	var_enemy . 19 = "リブスサーペント"
+	var_enemy . 20 = "ルメルトリザード"
+	var_enemy . 21 = "フォレストスピリット"
+	var_enemy . 22 = "ブラッドザヴェラ"
+	var_enemy . 23 = "ドレッドザヴェラ"
+	var_enemy . 24 = "ザヴェラ"
+	var_enemy . 25 = "ゴータムゾンビ"
+	var_enemy . 26 = "ゴータムゾンビロード"
+	var_enemy . 27 = "マッドグレイ"
+	var_enemy . 28 = "デススライム"
+	var_enemy . 29 = "ハーバルウルフ（紫）"
+	var_enemy . 30 = "ハーバルウルフ（緑）"
+	var_enemy . 31 = "エビルリザード"
+	var_enemy . 32 = "フレイムゾンビ"
+	var_enemy . 33 = "アイスフレンド"
+	var_enemy . 34 = "アイスクイーン"
+	var_enemy . 35 = "エビルフィーンド"
+	var_enemy . 36 = "ドラゴンリザード"
+	var_enemy . 37 = "アイアンゴーレム"
+	var_enemy . 38 = "ベノムゴーレム"
+	var_enemy . 39 = "リッチ"
+	var_enemy . 40 = "エンシェントリッチ"
+	var_enemy . 41 = "デザートアント"
+	var_enemy . 42 = "アイスゴーレム"
+	var_enemy . 43 = "エターナルナイト"
+	var_enemy . 44 = "ガーゴイル"
+	var_enemy . 45 = "エルモアウィスプ"
+	var_enemy . 46 = "エルモア"
+	var_enemy . 47 = "エルモアリザード"
+	var_enemy . 48 = "リップエルフ"
+	var_enemy . 49 = "ファイアゴーレム"
+	var_enemy . 50 = "ザヴェラコープス"
+	var_enemy . 51 = "ヴァルゼアーク"
+	var_enemy . 52 = "ナイトオブアルゲイン"
+	var_enemy . 53 = "ナイトオブケイブミド"
+	var_enemy . 54 = "ナイトオブラヴェルズ"
+	var_enemy . 55 = "アルゲインゴーレム"
+	var_enemy . 56 = "ケイブミドゴーレム"
+	var_enemy . 57 = "ラヴェルズゴーレム"
+	var_enemy . 58 = "ティラエル"
+	var_enemy . 59 = "アイスドラゴン"
+	var_enemy . 60 = "スノーキング"
+	var_enemy . 61 = "アイスキング"
+	var_enemy . 62 = "マグマリッチ"
+	var_enemy . 63 = "リップシルフ"
+	var_enemy . 64 = "サンダーゴーレム"
+	var_enemy . 65 = "リビングトーム"
+	var_enemy . 66 = "グレイブマミー"
+	var_enemy . 67 = "サンドゴーレム"
+	var_enemy . 68 = "スケルトン"
+	var_enemy . 69 = "レギオンアント"
+	var_enemy . 70 = "ランプジーン"
+
+	repeat 71
+		var_enemy . cnt = "■" + var_enemy . cnt
+	loop
+	notesel player
+	noteload "参加者リスト.txt"
+	var_num1 = 0
+	var_count = 0
+	repeat notemax
+		noteget var_moji1, cnt
+		var_id . cnt = var_moji1
+		var_count + = 1
+	loop
+	var_max = var_count
+	var_count = 0
+	var_nextid = 0
+
+*label_read_1
+	notesel log
+	if var_count = var_max {
+		end
+	}
+	if instr(var_id . var_count, var_nextid, "&") > 0 {
+		var_moji1 = strmid(var_id . var_count, var_nextid, 6)
+		var_nextid + = 7
+	}
+	else {
+		var_moji1 = strmid(var_id . var_count, var_nextid, 6)
+		var_nextid = 0
+	}
+	noteload "ログ/" + var_moji1 + ".txt"
+	noteget var_moji1, 0
+	if var_name . var_count = "" {
+		var_name . var_count = var_moji1
+	}
+	else {
+		var_name . var_count = var_name . var_count +  "・" + var_moji1
+	}
+	var_num1 = 2
+*label_read_2
+	notesel log
+	if var_num1 > notemax {
+		if var_nextid > 0 {
+			goto *label_read_1
+		}
+		goto *label_end
+	}
+	noteget var_moji1, var_num1
+	var_num3 = instr(var_moji1, 0, "■")
+	if var_num3 ! -1 {
+		repeat 71
+			if var_moji1 = var_enemy . cnt {
+				var_enemyid = cnt
+				break
+			}
+		loop
+		var_num1 + = 1
+		noteget var_moji1, var_num1
+		var_beat . var_enemyid + = int(var_moji1)
+		var_num1 + = 1
+		noteget var_moji1, var_num1
+		var_coin + = int(var_moji1)
+		var_num1 + = 1
+	}
+	noteget var_moji1, var_num1
+	var_num3 = instr(var_moji1, 0, "■")
+	if var_num3 ! -1 : goto *label_read_2
+	notesel var_drop . var_enemyid
+	var_num3 = 0
+	repeat notemax
+		noteget var_moji2, cnt
+		if var_moji2 = var_moji1 {
+			noteget var_moji2, cnt + 1
+			var_num3 = int(var_moji2) + 1
+			if var_num3 = 1 {
+				noteadd "2", cnt + 1, 0
+				break
+			}
+			else {
+				noteadd str(var_num3), cnt + 1, 1
+				break
+			}
+		}
+	loop
+	if var_num3 = 0 {
+		noteadd var_moji1, -1, 0
+	}
+	var_num1 + = 1
+	goto *label_read_2
+
+*label_end
+	result = ""
+	notesel result
+	noteadd var_name . var_count, 0, 0
+	noteadd var_id . var_count, -1, 0
+	noteadd "総獲得コイン：" + str(var_coin) + "c\n", -1, 0
+	repeat 71
+		if cnt = 0 : continue
+		if var_beat . cnt = 0 : continue
+		noteadd var_enemy . cnt, -1, 0
+		noteadd str(var_beat . cnt) + "体", -1, 0
+		noteadd var_drop . cnt + "\n", -1, 0
+		var_beat . cnt = 0
+		var_drop . cnt = ""
+	loop
+	notesave "集計結果/" + var_id . var_count + var_name . var_count + ".txt"
+	var_coin = 0
+	var_count + = 1
+	goto *label_read_1

@@ -1,0 +1,32 @@
+#include "hspext.as"
+screen 0,(1920/1.5),(688/1.5)
+buffer 2
+picload "chr.bmp"
+gsel 0
+gzoom (1920/1.5),(688/1.5),2,0,0,1920,688,0
+
+onclick goto *suuzi
+
+stop
+
+*suuzi
+	mouse_X = mousex
+	mouse_Y = mousey
+
+	mouse_X = mouse_X/16
+	mouse_Y = mouse_Y/16
+		if mouse_Y=8: {
+			mouse_X = mouse_X - 9
+		}
+		if mouse_Y=9: {
+			mouse_X = mouse_X - 9
+		}
+		if mouse_Y=31: {
+			mouse_X = mouse_X + 111
+		}
+		if mouse_Y=32: {
+			mouse_X = mouse_X + 111
+		}
+		clipset ""+ mouse_X + ""
+
+	stop

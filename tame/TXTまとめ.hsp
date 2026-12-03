@@ -1,0 +1,24 @@
+
+	sdim var_moji1
+	sdim var_moji2
+	dim var_num1
+	dim var_num2
+	dim number
+
+	repeat 62
+		var_num1 = cnt
+		sub = ""
+		notesel sub
+		noteload "" + var_num1 + ".dat"
+		repeat notemax
+			noteget var_moji1, cnt
+			notesel main
+			noteadd var_moji1, -1
+			notesel sub
+		loop
+	loop
+	notesel main
+	notesave "status.dat"
+	dialog "Š®—¹‚µ‚Ü‚µ‚½B"
+	end
+		

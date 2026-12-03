@@ -1,0 +1,110 @@
+#include "hspext.as"
+#include "hspdef.as"
+exist "D:/eb141/eb151/iss.dat"
+alloc var_177,64000
+notesel var_177
+noteload "D:/eb141/eb151/iss.txt"
+//bload "D:/eb141/eb151/eb/iss.dat",var_177,strsize
+//bload "D:/eb141/eb151/iss.txt",var_177,strsize
+	var_42=int(var_42)
+	var_41=int(var_41)
+	notesel var_177
+	var_41=noteinfo(0)
+	savesize=noteinfo(1)
+	bsave "iss.dat",var_177,savesize
+	var_41 = var_41 / 12
+	var_178 = 0
+	dim var_89,var_41
+	dim var_90,var_41
+	dim var_91,var_41
+	dim var_92,var_41
+	dim var_94,var_41
+	dim var_93,var_41
+	dim var_101,var_41
+	dim var_96,var_41
+	dim var_97,var_41
+	var_89tmp=""
+	isstxt=""
+	repeat var_41
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_89 . cnt = "(" + cnt + ") " + var_42
+		isstxt = isstxt + var_89 . cnt + "\n"
+		var_89tmp = var_89tmp + var_89 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_90 . cnt = "" + var_42 + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_90 . cnt + = "" + var_42 + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_90 . cnt + = "" + var_42 + ""
+		isstxt = isstxt + var_90 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_91 . cnt = var_42
+		isstxt = isstxt + var_91 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_92 . cnt = var_42
+		isstxt = isstxt + var_92 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_94 . cnt = var_42
+		isstxt = isstxt + var_94 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_93 . cnt = var_42
+		isstxt = isstxt + var_93 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_101 . cnt = var_42
+		isstxt = isstxt + var_101 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_96 . cnt = var_42
+		isstxt = isstxt + var_96 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_97 . cnt = var_42
+		isstxt = isstxt + var_97 . cnt + "\n"
+		var_178 + = 1
+		var_42 = ""
+		var_42=str(var_42)
+		noteget var_42, var_178
+		var_42=int(var_42)
+		var_102 . cnt = var_42
+		isstxt = isstxt + var_102 . cnt + "\n"
+		var_178 + = 1
+	loop
+//clipset "" + var_89tmp
+	stop

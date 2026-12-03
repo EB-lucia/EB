@@ -1,0 +1,517 @@
+*start
+	#include "hsp3util.as"
+
+	randomize
+
+	dim var_041;演算用（基本使わない・数字）
+	dim var_042;演算用（数字）
+	dim var_043;演算用（数字）
+	dim var_044;演算用（数字）
+	dim var_045;演算用（数字）
+	dim var_046;演算用（数字）
+	dim var_047;演算用（数字）
+	dim var_048;演算用（数字）
+	dim var_049;演算用（数字）
+	sdim var_051;演算用（基本使わない・文字列）
+	sdim var_052;演算用（文字列）
+	sdim var_053;演算用（文字列）
+	sdim var_054;演算用（文字列）
+	sdim var_055;演算用（文字列）
+	sdim var_056;演算用（文字列）
+	sdim var_057;演算用（文字列）
+	sdim var_058;演算用（文字列）
+	sdim var_059;演算用（文字列）
+
+	dim var_001;素材のX軸
+	dim var_002;素材のY軸
+	dim var_003;貼り付けX軸
+	dim var_004;貼り付けY軸
+	sdim var_005;パス全体
+	sdim var_006;フォルダ名
+	sdim var_007;ファイル名
+	sdim var_008;拡張子
+	dim var_009;素材番号
+	dim var_010;左クリック判定
+	dim var_011;右クリック判定
+	dim var_012;操作不能時間
+	dim var_013, 32000;現在のマップ
+	dim var_014, 32000;アンドゥ用
+	dim var_015;マップチップ枚数
+	dim var_016;タイマー
+	dim var_017;キャンバス横幅
+	dim var_018;キャンバス縦幅
+	dim var_019;キャンバス幅変更フラグ
+	dim var_020;カーソルがキャンバス内にあるか否か
+	dim var_021;コンボボックス
+	dim var_022;オブジェクトオープンフラグ
+	dim var_023;左上
+	dim var_024;左下
+	dim var_025;右上
+	dim var_026;右下
+	dim var_027;チェックボックスフラグ
+
+	var_009 = 0
+	var_015 = 63
+	var_017 = 256
+	var_018 = 256
+	var_019 = 1
+	var_023 = 1
+	var_024 = 1
+	var_025 = 1
+	var_026 = 1
+	var_027 = 1
+
+
+	screen 0, 600, 800, 1, 100, 100
+	screen 1, 480, (var_015 * 256), 3
+	screen 2, 480, 256, 3
+	screen 3, var_017, var_018, 3
+	screen 4, 2048, 80, 3
+	screen 5, 16, 16, 3
+	screen 6, var_017, var_018, 3
+	screen 7, var_017, var_018, 3
+	screen 8, 32, 32, 3
+
+
+
+//素材読み込み
+	redraw 0
+
+	var_003 = 0
+	var_004 = 0
+	var_006 = "castle01_"
+	var_007 = "a"
+	var_008 = ".bmp"
+	var_005 = "" + var_006 + var_007 + var_008
+	repeat 9
+		var_042 = cnt
+		gsel var_042
+		bmppalette var_005
+	loop
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "b2"
+	gosub *lab_001
+	var_007 = "b3"
+	gosub *lab_001
+	var_007 = "b4"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	var_007 = "d"
+	gosub *lab_001
+	var_006 = "dang01_"
+	var_007 = "y"
+	gosub *lab_001
+	var_006 = "dang02_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_006 = "field"
+	var_007 = ""
+	gosub *lab_001
+	var_006 = "road03_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_006 = "ship01_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "b2"
+	gosub *lab_001
+	var_006 = "town01_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "aa"
+	gosub *lab_001
+	var_007 = "ab"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "bb"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	var_007 = "d"
+	gosub *lab_001
+	var_007 = "e"
+	gosub *lab_001
+	var_007 = "f"
+	gosub *lab_001
+	var_006 = "town02_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	var_006 = "town03_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "aa"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "bb"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	var_007 = "d"
+	gosub *lab_001
+	var_007 = "e"
+	gosub *lab_001
+	var_007 = "f"
+	gosub *lab_001
+	var_007 = "g"
+	gosub *lab_001
+	var_006 = "town04_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "a2"
+	gosub *lab_001
+	var_007 = "aa"
+	gosub *lab_001
+	var_007 = "aa2"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "b2"
+	gosub *lab_001
+	var_007 = "ba"
+	gosub *lab_001
+	var_007 = "ba2"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	var_007 = "d"
+	gosub *lab_001
+	var_007 = "e"
+	gosub *lab_001
+	var_007 = "f"
+	gosub *lab_001
+	var_007 = "g"
+	gosub *lab_001
+	var_006 = "town05_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_006 = "town06_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "aa"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	var_007 = "c2"
+	gosub *lab_001
+	var_007 = "d"
+	gosub *lab_001
+	var_006 = "town07_"
+	var_007 = "a"
+	gosub *lab_001
+	var_007 = "aa"
+	gosub *lab_001
+	var_007 = "aa2"
+	gosub *lab_001
+	var_007 = "b"
+	gosub *lab_001
+	var_007 = "c"
+	gosub *lab_001
+	palette 0, 8, 8, 8, 1
+	palette 6, 0, 0, 0, 1
+
+	gsel 3
+	pos 0, 0
+	picload "マップ枠2.bmp", 1
+
+	gsel 6
+	boxf 0, 0, var_017, var_018
+	goto *lab_010
+
+*lab_001
+	var_005 = "" + var_006 + var_007 + var_008
+	gsel 1
+	pos var_003, var_004
+	picload var_005, 1
+	var_004 += 256
+	return
+	
+
+	
+*lab_010
+	redraw 2
+	gsel 0
+	var_042 = var_009
+	if var_042 ! var_009 : var_019 = 1
+	if var_019 = 1 : cls
+	color 255, 255, 255
+	boxf 0, 0, 600, 800
+
+	pos 80, 400
+	gsel 2
+	gcopy 1, 0, var_009 * 256, 480, 256
+	gsel 0
+	gcopy 2, 0, 0, 480, 256
+
+	color 0, 0, 0
+/*	pos 430, 80
+	mes "横サイズ"
+	pos 430, 110
+	mes "縦サイズ"
+	var_042 = var_017
+	var_043 = var_018
+	if ( var_042 ! var_017 ) | ( var_043 ! var_018 ) {
+		var_019 = 1
+	} */
+	
+	if var_019 = 1 {
+		pos 430, 80
+		mes "素材ページ数"
+		pos 430, 110
+		input var_009
+	
+		pos 430, 150
+		button gosub "BMP保存", *lab_011
+
+		pos 500, 150
+		button gosub "読み込み", *lab_015
+
+		pos 430, 190
+		button gosub "塗りつぶし", *lab_012
+
+		pos 500, 190
+		button gosub "アンドゥ", *lab_014
+
+		pos 430, 230
+		button gosub "枠追加", *lab_013
+
+	}
+	if var_019 = 1 {
+/*		pos 500, 80
+		input var_017
+		pos 500, 110
+		input var_018
+		screen 6, var_017, var_018, 3
+		screen 7, var_017, var_018, 3	*/
+		var_019 = 0
+	}	
+	gsel 0
+	var_042 = var_023
+	if var_042 ! var_023 : var_027 = 1
+	var_043 = var_024
+	if var_043 ! var_024 : var_027 = 1
+	var_044 = var_025
+	if var_044 ! var_025 : var_027 = 1
+	var_045 = var_026
+	if var_045 ! var_026 : var_027 = 1
+	if var_027 = 1 {
+		pos 430, 320
+		chkbox "左上", var_023
+		chkbox "左下", var_024
+		pos 500, 320
+		chkbox "右上", var_025
+		chkbox "右下", var_026
+		var_012 = 15
+		var_027 = 0
+	}
+	
+
+	gsel 0
+	pos 80, 32 
+	gcopy 6, 0, 0, var_017, var_018
+
+	var_003 = int(mousex / 16) * 16
+	var_004 = int(mousey / 16) * 16
+	if var_003 < 80 : var_003 = 80
+	if var_004 < 32 : var_004 = 32
+	if var_004 < 399 {
+		if var_003 < 350 {
+			if var_003 > var_017 + 64 : var_003 = var_017 + 64
+			if var_004 > var_018 + 16 : var_004 = var_018 + 16
+			gsel 5
+			pos 0, 0
+			gcopy 0, var_003, var_004, 16, 16
+			gsel 0
+			color 255, 255, 255
+			boxf var_003, var_004, var_003 + 15, var_004 + 15
+			pos var_003 + 2, var_004 + 2
+			gcopy 5, 2, 2, 12, 12
+		}
+	}
+	if var_004 > 399 {
+		if var_003 > 544 : var_003 = 544
+		if var_004 > 640 : var_004 = 640
+		gsel 5
+		pos 0, 0
+		gcopy 0, var_003, var_004, 16, 16
+		gsel 0
+		color 255, 255, 255
+		boxf var_003, var_004, var_003 + 15, var_004 + 15
+		pos var_003 + 2, var_004 + 2
+		gcopy 5, 2, 2, 12, 12
+	}	
+			
+	getkey var_010, 1
+	getkey var_011, 2
+	if var_012 = 0 {
+		if var_010 = 1 {
+			if mousey > 399 {
+				var_001 = var_003
+				var_002 = var_004
+				var_016 = 50
+			}
+			if mousey < 289 {
+				if mousex < 337 {
+					gsel 7
+					pos 0, 0
+					gcopy 6, 0, 0, var_017, var_018
+					gsel 6
+					var_042 = int(( var_003 - 80 ) / 16)
+					var_043 = int(( var_004 - 32 ) / 16)
+					var_044 = var_042 + ( var_043 * ( var_017 / 16))
+					pos var_042 * 16, var_043 * 16
+					var_045 = int(( var_001 - 80 ) / 16)
+					var_046 = int(( var_002 - 400 ) / 16)
+					var_013 . var_044 = var_045 + ( var_046 * ( var_017 / 16 ) )
+					gmode 2, 0, 0, 256
+					if var_023 = 1 {
+						pos var_042 * 16, var_043 * 16
+						gcopy 2, var_045 * 16, var_046 * 16, 8, 8
+					}
+					if var_024 = 1 {
+						pos var_042 * 16, var_043 * 16 + 8
+						gcopy 2, var_045 * 16, var_046 * 16 + 8, 8, 8
+					}
+					if var_025 = 1 {
+						pos var_042 * 16 + 8 , var_043 * 16
+						gcopy 2, var_045 * 16 + 8, var_046 * 16, 8, 8
+					}
+					if var_026 = 1 {
+						pos var_042 * 16 + 8, var_043 * 16 + 8
+						gcopy 2, var_045 * 16 + 8, var_046 * 16 + 8, 8, 8
+					}
+					var_012 = 15
+				}
+			}
+		}
+	}
+
+	if var_012 = 0 {
+		if var_011 = 1 {
+			if mousey < 289 {
+				if mousex < 337 {
+					gsel 6
+					var_042 = int(( var_003 - 80 ) / 16 )
+					var_043 = int(( var_004 - 32 ) / 16 )
+					var_044 = var_042 + ( var_043 * ( var_017 / 16 ))
+					var_042 = var_042 * 16
+					var_043 = var_043 * 16
+					var_013 . var_044 = 0
+					color 0, 0, 0
+					boxf var_042, var_043, var_042 + 15, var_043 + 15
+					var_012 = 15
+				}
+			}
+		}
+	}
+
+	
+	if var_002 > 0 {
+		if var_016 > 25 {
+			gsel 0
+			pos var_001, var_002
+			color 255, 255, 0
+			boxf var_001, var_002, var_001 + 15, var_002 + 15
+			pos var_001 + 3, var_002 + 3
+			gcopy 2, var_001 - 77, var_002 - 397, 10, 10
+		}
+	}
+
+
+	await 10
+	if var_012 > 0 : var_012 - = 1
+	var_016 - = 1
+	if var_016 < 0 : var_016 = 50
+
+	redraw 1
+	goto *lab_010
+
+end
+
+*lab_011	//BMP保存
+	if var_012 > 0 : return
+	gsel 6
+	bmpsave "map.bmp"
+	gsel 0
+	var_012 = 30
+	return
+
+*lab_012	//塗りつぶし
+	if var_012 > 0 : return
+	gsel 7
+	pos 0, 0
+	gcopy 6, 0, 0, var_017, var_018
+	gsel 6
+	gmode 2, 0, 0, 256
+	var_042 = 0
+	var_043 = 0
+	var_044 = var_017 * var_018 / 16 / 16
+	repeat var_044
+		if var_042 + 16 > var_017 {
+			var_043 + = 16
+			var_042 = 0
+		}
+		pos var_042, var_043
+		if var_013 . cnt = 0 {
+			var_044 = ( var_001 - 80 ) / 16
+			var_045 = ( var_002 - 400 ) / 16
+			gmode 2, 0, 0, 256
+			gcopy 2, var_044 * 16, var_045 * 16, 16, 16
+		}
+		var_042 + = 16
+	loop
+	gsel 0
+	var_012 = 30
+	return
+
+
+
+*lab_013	//枠追加
+	if var_012 > 0 : return
+	gsel 7
+	pos 0, 0
+	gcopy 6, 0, 0, var_017, var_018
+	gsel 6
+	pos 0, 0
+	gmode 2, 0, 0, 256
+	gcopy 3, 0, 0, var_017, var_018
+	var_012 = 30
+	return
+
+
+*lab_014	//アンドゥ
+	if var_012 > 0 : return
+	gsel 6
+	pos 0, 0
+	gcopy 7, 0, 0, var_017, var_018	
+	var_012 = 30
+	return
+
+
+*lab_015	//BMP入力
+	if var_012 > 0 : return
+	gsel 6
+	pos 0, 0
+	picload "map.bmp", 1
+	var_012 = 30
+	return
+
+

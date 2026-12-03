@@ -1,0 +1,126 @@
+*start
+	#include "hspsock.as"
+	#include "hsp3util.as"
+	#uselib "toolbox.dll"
+	#pack "エラーチェック.txt"
+
+	title "EBサポートアプリ"
+
+	screen 0, 640, 480, 0
+
+	var_num1 = 0
+	var_num2 = 0
+	var_gyou = 0
+	var_167 = 0
+	var_zen = 0
+	var_175 = 0
+	var_nest = 0
+	sdim var_moji1, 5000
+	sdim var_moji2, 5000
+	
+	notesel check
+	noteload "エラーチェック.txt"
+
+
+	gsel 0
+
+	var_allnest = 0
+	color 255, 255, 255
+	repeat notemax
+		noteget var_moji1, cnt
+		var_num1 = instr(var_moji1, 0, "{")
+		if var_num1 ! -1 : var_allnest + = 1
+		var_num1 = instr(var_moji1, 0, "}")
+		if var_num1 ! -1 : var_allnest - = 1
+	loop
+	
+	wait 1
+*hyouji
+	redraw 0
+	notesel check
+	color 255, 255, 255
+	boxf 0, 0, 640, 480
+	color 0, 0, 0
+	pos 0, 0
+	var_nest = var_zen
+	repeat 26
+		if var_gyou + cnt > notemax : break
+		noteget var_moji1, var_gyou + cnt
+		var_num1 = instr(var_moji1, 0, "{")
+		if var_num1 ! -1 : var_nest + = 1
+		if var_nest > 0 : color 255, 0, 0
+		if var_nest = 0 : color 0, 0, 0
+		mes var_moji1
+		var_num1 = instr(var_moji1, 0, "}")
+		if var_num1 ! -1 : var_nest - = 1
+	loop
+	color 0, 0, 0
+	pos 580, 10
+	mes "↑↑↑"
+	pos 580, 35
+	mes "↑↑"
+	pos 580, 60
+	mes "↑"
+	pos 580, 400
+	mes "↓"
+	pos 580, 425
+	mes "↓↓"
+	pos 580, 450
+	mes "↓↓↓"
+	getkey var_167, 1
+	if ( var_167 = 1 ) {
+		if ( mousex > 580 ) {
+			var_num1 = 0
+			if ( mousey > 10 ) & ( mousey < 35 ) {
+				var_num1 = -1
+				var_num2 = 100
+			}
+			if ( mousey > 35 ) & ( mousey < 60 ) {
+				var_num1 = -1
+				var_num2 = 10
+			}
+			if ( mousey > 60 ) & ( mousey < 85 ) {
+				var_num1 = -1
+				var_num2 = 1
+			}
+			if ( mousey > 400 ) & ( mousey < 425 ) {
+				var_num1 = 1
+				var_num2 = 1
+			}
+			if ( mousey > 425 ) & ( mousey < 450 ) {
+				var_num1 = 1
+				var_num2 = 10
+			}
+			if ( mousey > 450 ) & ( mousey < 466 ) {
+				var_num1 = 1
+				var_num2 = 100
+			}
+			if var_num1 ! 0 {
+				gosub *nestcheck
+				var_gyou + = var_num1 * var_num2
+			}
+			if var_gyou < 0 : var_gyou = 0
+			if var_gyou > ( notemax - 26 ) : var_gyou = ( notemax - 26 )
+		}
+	}
+	pos 500, 400
+	mes var_nest
+	mes var_zen
+	mes var_allnest
+	
+	redraw 1
+	if var_175 > 0 : var_175 - = 1
+	await 10
+	goto *hyouji
+
+*nestcheck
+	repeat var_num2
+		if var_gyou + ( ( cnt + 1 ) * var_num1 ) < 0 : continue
+		if var_gyou + ( ( cnt + 1 ) * var_num1 ) > notemax : break
+		noteget var_moji1, var_gyou + ( ( cnt + 1 ) * var_num1 )
+		var_num3 = instr(var_moji1, 0, "{")
+		if var_num3 ! -1 : var_zen + = 1
+		var_num3 = instr(var_moji1, 0, "}")
+		if var_num3 ! -1 : var_zen - = 1
+	loop 
+	return

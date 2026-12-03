@@ -1,0 +1,74 @@
+#include "hspext.as"
+buffer 2
+picload "chr.bmp"
+gsel 0
+pos 10,10
+nyu1 = ""
+nyu2 = ""
+//nyu3 = ""
+//nyu4 = ""
+//nyu5 = ""
+//nyu6 = ""
+//nyu7 = ""
+//nyu8 = ""
+//nyu9 = ""
+//input nyu,120,120,0
+	mes "アイテム名"
+	mesbox nyu1,120,,1,0
+	mes "説明文1"
+	mesbox nyu2,120,44,1,0
+	mes "攻撃力"
+	input nyu3,120,,,
+	mes "防御力"
+	input nyu4,120,,,
+	mes "攻撃速度"
+	input nyu5,120,,,
+	mes "装備部分（剣、盾、鎧、オーブ）"
+	combox nyu6,44,"それ以外\n剣\n盾\n鎧\nオーブ\n衣類(ヘアダイ)\n魔法書"
+	mes "値段"
+	input nyu7,120,,,
+	mes "グラフィックNo"
+	input nyu8,120,,,
+	mes "戦闘グラフィックNo"
+	input nyu9,120,,,
+	mes "（剣、槍、爪）"
+	combox nyu10,44,"それ以外\n剣\n爪\n槍"
+	
+
+button gosub "処理開始",*syori
+stop
+
+*syori
+	pos 150,10
+	color 255,255,255
+	boxf 150,10,640,480
+	color 0,0,0
+	nyu3_2 = nyu3 + 1
+	//攻撃速度の処理
+		nyu5tmp = 29 - nyu5
+		nyu5tmp2 = nyu5tmp + 14
+	nyu5_2 = nyu5tmp2
+		if nyu5 = 0 : nyu5_2 = 0
+		if nyu3 = 0 : nyu3_2 = 0
+	nyu6_2 = nyu6
+	nyu10_2 = nyu10
+	mes ""+ nyu1 + "\n"+ nyu2 + "\n"+ nyu3_2 + "\n"+ nyu4 + "\n"+ nyu5_2 + "\n"+ nyu6_2 + "\n"+ nyu7 + "\n"+ nyu8 + "\n"+ nyu9 + "\n"+ nyu10_2 + "\n"
+if nyu8 < 111 {
+	gcopy 2, 160 - 16 + ( nyu8 * 16 ), 128, 16, 16
+}
+if nyu8 > 110 {
+	gcopy 2, ( ( nyu8 - 111 ) * 16 ), 496, 16, 16
+}
+//nyu1 = ""
+//nyu2 = ""
+/*nyu3 = 0
+nyu4 = 0
+nyu5 = 0
+nyu6 = 0
+nyu7 = 0
+nyu8 = 0
+nyu9 = 0
+nyu10 = 0*/
+clipset ""+ nyu1 + "\n"+ nyu2 + "\n"+ nyu3_2 + "\n"+ nyu4 + "\n"+ nyu5_2 + "\n"+ nyu6_2 + "\n"+ nyu7 + "\n"+ nyu8 + "\n"+ nyu9 + "\n"+ nyu10_2 + "\n"
+
+	return

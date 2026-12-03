@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>readme.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1, h2, h3 {
+	font-weight: bold;
+	padding-bottom: 0.3em;
+	padding-left: 0.5em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="eb%E3%82%A8%E3%83%9F%E3%83%A5%E9%AF%96%E7%94%A8%E8%87%AA%E5%8B%95%E7%8B%A9%E3%82%8A%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BF%E3%83%BC-powershell%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88">EB(エミュ鯖)用自動狩りカウンター PowerShellスクリプト</h1>
+<h2 id="%E6%A6%82%E8%A6%81">概要</h2>
+<p><img src="img/ebrl_logview01.png" alt="狩りカウンタモード"><br>
+画像のように登録したキャラ、モンスター(どちらも複数指定可)の討伐数、ドロップ数、ドロップ履歴とそのドロップが記録を取り始めて何体目にドロップしたか、前回から何体倒した時にドロップしたかをリアルタイムで表示するPowerShell用のスクリプトです。</p>
+<h2 id="%E3%83%87%E3%83%A2%E5%8B%95%E7%94%BB">デモ動画</h2>
+<iframe width="720" height="405" src="https://www.youtube.com/embed/lyhhLen2sUA?si=om6a60hXvW_WXJI9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<h2 id="%E5%BF%85%E8%A6%81%E3%81%AA%E3%82%82%E3%81%AE">必要なもの</h2>
+<ul>
+<li>PowerShell</li>
+</ul>
+<p>動作確認はPowerShell(ver 7.4.3)で行っていますが、標準インストールされているWindows PowerShell(ver 5.1)でも動くはず。たぶん。</p>
+<h2 id="%E6%BA%96%E5%82%99%E3%81%A8%E3%81%8B%E6%B3%A8%E6%84%8F%E3%81%A8%E3%81%8B">準備とか注意とか</h2>
+<h3 id="%E3%81%84%E3%81%8F%E3%81%A4%E3%81%8B%E6%B3%A8%E6%84%8F">いくつか注意</h3>
+<ul>
+<li>このスクリプトを使用するにはEBのドロップ記録機能を有効にする必要があります。<br>
+ゲーム内でショートカットキーを有効にしてから<code>Ctrl + D</code>でドロップ記録機能を有効にしてください。</li>
+<li><s>ドロップログ更新時にファイルを読み込みに行くため、ドロップ品を拾う前にMI値等の内容が出力されてしまいます。<br>
+なのでMI値見る前に装備して振って～みたいにドキドキワクワクしたい人には向かないかも。</s><br>
+<strong>設定でMI銘、MI値を隠せるようになりました。</strong><code>HideMIDataMode</code>メソッドを参照してください。</li>
+<li>標準でインストールされている Windows PowerShell を使用する場合はスクリプトの文字コードがShift_JISじゃないと動かないので、～sjis.ps1 の方をリネームとかして使ってください。</li>
+<li>ドロップログに手を加えて1つの敵を複数箇所に分けてしまってあるようなログには非対応</li>
+<li>このスクリプトがファイルを読み込んで閉じるまでにEBの方のログの更新処理が入ると書き込みできなくてたぶんEBが落ちるので、更新処理が激しくなりがちなテイマーでの雑魚狩り（特にエンジェル、リッチ系のテイムモンスターを使った雑魚狩り）とか全体魔法での雑魚狩りに使うのは非推奨</li>
+</ul>
+<h3 id="%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%81%AE%E5%A4%89%E6%9B%B4%E3%81%A8zoneidentifier%E3%81%AE%E8%A7%A3%E9%99%A4">スクリプトの実行ポリシーの変更とZone.Identifierの解除</h3>
+<p>初期設定だとスクリプトが実行できないようになっているので実行できるように設定を変更します。<br>
+この作業は最初の1回だけで大丈夫です。</p>
+<ol>
+<li>
+<p>Winキー + r でファイル名を指定して実行を開く</p>
+</li>
+<li>
+<p>PowerShellなら<code>pwsh</code>、Windows PowerShellなら<code>powershell</code>を入力してEnter。</p>
+</li>
+<li>
+<p>PowerShellが起動したら以下を入力</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">Set-ExecutionPolicy</span> <span class="hljs-literal">-ExecutionPolicy</span> RemoteSigned <span class="hljs-literal">-Scope</span> CurrentUser
+</div></code></pre>
+</li>
+<li>
+<p>設定を変更していいか聞かれるので変更する</p>
+</li>
+</ol>
+<p><strong>インターネットからダウンロードした際に付与されるZone.Identifierが設定されているとスクリプトが実行できないみたいなので、以下のコマンドで削除し、スクリプトが実行できるようにします。</strong></p>
+<pre class="hljs"><code><div><span class="hljs-built_in">Unblock-File</span> <span class="hljs-literal">-Path</span> <span class="hljs-string">'ebrl_logview.ps1のパス'</span>
+</div></code></pre>
+<h2 id="%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9">基本的な使い方</h2>
+<h3 id="1-%E3%81%BE%E3%81%9A%E3%81%AF%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%81%95%E3%81%9B%E3%82%8B">1. まずは設定ファイルを作成してスタートさせる</h3>
+<ol>
+<li>
+<p>スクリプトファイル <strong>ebrl_logview.ps1</strong> を任意の場所に置く。</p>
+</li>
+<li>
+<p>PowerShellでスクリプトファイルを置いた場所に移動</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">Set-Location</span> <span class="hljs-string">'ebrl_logview.ps1を置いたディレクトリのパス'</span>
+</div></code></pre>
+</li>
+<li>
+<p>スクリプトファイルのインクルード</p>
+<pre class="hljs"><code><div>. .\ebrl_logview.ps1
+</div></code></pre>
+</li>
+<li>
+<p>インスタンスの生成</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span> = [<span class="hljs-type">EBRLDropLogView</span>]::new()
+</div></code></pre>
+</li>
+<li>
+<p>設定ファイルの作成</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.InteractiveSettings()
+</div></code></pre>
+</li>
+<li>
+<p>5 で作成した設定ファイルを読み込む</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.Init()
+</div></code></pre>
+</li>
+<li>
+<p>狩りカウンターを開始する</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.Start()
+</div></code></pre>
+</li>
+<li>
+<p>頑張って狩ります！</p>
+</li>
+<li>
+<p>データを保存してカウンターを停止する</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.SaveAndExit()
+</div></code></pre>
+</li>
+</ol>
+<h3 id="2-%E4%BF%9D%E5%AD%98%E3%81%97%E3%81%9F%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%92%E9%96%8B%E5%A7%8B%E3%81%95%E3%81%9B%E3%82%8B">2. 保存したデータを読み込みカウンターを開始させる</h3>
+<p>上で作成したセーブデータを読み込んで再開します。</p>
+<ol>
+<li>
+<p>スクリプトのインクルード(すでに読み込んである場合は省略可。PowerShellを新しく起動した場合は必須)</p>
+<pre class="hljs"><code><div>. .\ebrl_logview.ps1
+</div></code></pre>
+</li>
+<li>
+<p>インスタンスの生成</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span> = [<span class="hljs-type">EBRLDropLogView</span>]::new()
+</div></code></pre>
+</li>
+<li>
+<p>セーブデータの読み込み</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.Init()
+</div></code></pre>
+</li>
+<li>
+<p>カウンタースタート</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.Start()
+</div></code></pre>
+</li>
+</ol>
+<h2 id="%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E4%B8%80%E8%A6%A7">メソッド一覧</h2>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span> = [<span class="hljs-type">EBRLDropLogView</span>]::new()
+<span class="hljs-variable">$eblog</span>.Method()
+</div></code></pre>
+<p>のようにインスタンスを生成し、それに対してメソッドを呼び出して使用します。</p>
+<h3 id="interactivesettings">InteractiveSettings</h3>
+<p>対話形式での設定ファイル作成</p>
+<ul>
+<li><code>InteractiveSettings()</code></li>
+<li><code>InteractiveSettings([String]$file_path)</code></li>
+</ul>
+<p>対話形式で設定ファイルを作成し、引数<code>$file_path</code>で指定したファイルに保存します。<br>
+引数を指定しない場合はカレントディレクトリに<code>ebrl_logview.json</code>という名前で保存します。</p>
+<p>作成した設定ファイルを読み込むには<code>Init</code>メソッドを使用します。</p>
+<h3 id="init">Init</h3>
+<p>設定、及びセーブファイルの読み込み。</p>
+<ul>
+<li><code>Init()</code></li>
+<li><code>Init([String]$file_path)</code></li>
+</ul>
+<p>引数 <code>$file_path</code> で読み込むファイルを指定します。<br>
+引数を省略した場合はカレントディレクトリにある<code>ebrl_logview.json</code>を読み込みます。</p>
+<p>以下の例はカレントディレクトリに<code>example.config.json</code>という設定ファイルを作り読み込みます。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.InteractiveSettings(<span class="hljs-string">'.\example.config.json'</span>)
+<span class="hljs-variable">$eblog</span>.Init(<span class="hljs-string">'.\example.config.json'</span>)
+</div></code></pre>
+<h3 id="start">Start</h3>
+<p>狩りカウンターを開始。</p>
+<ul>
+<li><code>Start()</code></li>
+</ul>
+<p>ログディレクトリの監視を開始し、狩りのデータをリアルタイム表示します。</p>
+<h3 id="exitapp">ExitApp</h3>
+<p>狩りカウンターの停止。</p>
+<ul>
+<li><code>ExitApp()</code></li>
+</ul>
+<p>ログディレクトリの監視、及び狩りデータのリアルタイム表示を停止します。</p>
+<h3 id="save">Save</h3>
+<p>狩りデータの保存。</p>
+<ul>
+<li><code>Save()</code></li>
+<li><code>Save([String]$file_path)</code></li>
+</ul>
+<p>引数<code>$file_path</code>で指定したファイルに狩りデータを保存します。<br>
+引数を省略した場合はカレントディレクトリに<code>ebrl_logview.json</code>というファイル名で保存します。</p>
+<p>保存したデータを読み込むには<code>Init</code>メソッドを使用します。</p>
+<h3 id="saveandexit">SaveAndExit</h3>
+<p>狩りデータを保存し、狩りカウンターを停止。</p>
+<ul>
+<li><code>SaveAndExit()</code></li>
+<li><code>SaveAndExit([String]$file_path)</code></li>
+</ul>
+<p>引数<code>$file_path</code>で指定したファイルに狩りデータを保存し、カウンターを停止する。
+引数を省略した場合はカレントディレクトリに<code>ebrl_logview.json</code>という名前でデータを保存します。</p>
+<h3 id="saveconfig">SaveConfig</h3>
+<p>設定の保存</p>
+<ul>
+<li><code>SaveConfig()</code></li>
+<li><code>SaveConfit([String]$file_path)</code></li>
+</ul>
+<p>引数<code>$file_path</code>で指定したファイルに狩りデータを除いた設定部分のみを保存します。
+引数を指定しない場合はカレントディレクトリに<code>ebrl_logview.config.json</code>という名前で保存します。</p>
+<p>このメソッドで保存した設定を読み込むには<code>Init</code>メソッドを使用します。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.SaveConfig()
+
+<span class="hljs-variable">$eblog</span> = [<span class="hljs-type">EBRLDropLogView</span>]::new()
+<span class="hljs-variable">$eblog</span>.Init(<span class="hljs-string">'.\ebrl_logview.config.json'</span>)
+</div></code></pre>
+<h3 id="drophistorysize">DropHistorySize</h3>
+<p>狩りカウンター時のドロップ履歴の数の表示、設定</p>
+<ul>
+<li><code>DropHistorySize()</code></li>
+<li><code>DropHistorySize([Int]$size)</code></li>
+</ul>
+<p>引数を指定しない場合は現在のドロップ履歴数を表示します。
+引数に数値を指定すると狩りカウンター時のドロップ履歴数を変えることができます。</p>
+<p>以下はドロップの履歴数を10に変更します</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.DropHistorySize(<span class="hljs-number">10</span>)
+</div></code></pre>
+<h3 id="hidemidatamode">HideMIDataMode</h3>
+<p>狩りカウンターモード時のMIネタバレ防止モード。</p>
+<ul>
+<li><code>HideMIDataMode()</code></li>
+<li><code>HideMIDataMode([Bool])</code></li>
+</ul>
+<p>引数に<code>$true</code>を渡すとMIネタバレ防止モードが有効になり、画像のように表示される情報からMI銘、MI値の情報がなくなります。<br>
+無効にするには<code>$false</code>を渡してください。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.HideMIDataMode(<span class="hljs-variable">$true</span>)
+</div></code></pre>
+<p><img src="img/ebrl_logview03.png" alt="ネタバレ防止モード"></p>
+<p>引数に何も指定しない場合は現在の設定を返します。</p>
+<h3 id="currentcharacter">CurrentCharacter</h3>
+<p>現在参照しているキャラクターの表示、変更。</p>
+<ul>
+<li><code>CurrentCharacter()</code></li>
+<li><code>CurrentCharacter([String]$character_id)</code></li>
+</ul>
+<p>引数を指定しないで呼び出すと現在参照しているキャラクターの情報を返します(基本的には最後に狩りをしたキャラクター)。</p>
+<p>引数に設定で登録してあるIDを指定すると、参照しているキャラクターをそのIDのキャラクターに変更し、変更できた場合そのキャラクターの情報を返します。<br>
+Extraモードのキャラクターを指定するにはIDのあとに<code>EX</code>を付けてください。</p>
+<p>以下の例はカレントキャラクターをExtraモードのID:100000のキャラクターに変更します。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.CurrentCharacter(<span class="hljs-string">'100000ex'</span>)
+</div></code></pre>
+<h3 id="viewhuntingdata">ViewHuntingData</h3>
+<p>カレントキャラクターの狩りデータを表示します。</p>
+<ul>
+<li><code>ViewHuntingData()</code></li>
+<li><code>ViewHuntingData([String]$enemy_name)</code></li>
+<li><code>ViewHuntingData([String]$enemy_name, [Array]$options)</code></li>
+</ul>
+<p>引数を指定しないで呼び出した場合はカレントキャラクターの登録モンスター全てのデータを表示します。</p>
+<p>引数にモンスター名を指定した場合はカレントキャラクターのそのモンスターのデータを表示します。<br>
+また、オプションとして以下の値を配列で指定できます。</p>
+<ul>
+<li><code>redraw</code>: 現在のコンソール画面を消去し、データを再描画します</li>
+<li><code>char_info</code>: 狩りデータの上にキャラクターの名前、ID等を表示します</li>
+<li><code>grouping</code>: 指定したモンスターがグループ設定されていた場合にそのグループのモンスターも表示します</li>
+</ul>
+<p>以下の例は画面を再描画し、キャラクター情報を添えてゴータムゾンビの狩りデータを表示します。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.ViewHuntingData(<span class="hljs-string">'ゴータムゾンビ'</span>, <span class="hljs-selector-tag">@</span>(<span class="hljs-string">'redraw'</span>, <span class="hljs-string">'char_info'</span>))
+</div></code></pre>
+<h3 id="addnewenemy">AddNewEnemy</h3>
+<p>狩りデータ表示モンスターの追加。</p>
+<ul>
+<li><code>AddNewEnemy([String]$enemy_name)</code></li>
+<li><code>AddNewEnemy([Array]$enemy_list)</code></li>
+</ul>
+<p>引数で指定したモンスターをカレントキャラクターに登録し、狩りデータを表示できるようにします。</p>
+<p>追加したいモンスターが複数いる場合は配列で指定することもできます。</p>
+<p>以下の例は<code>ID:100000</code>のキャラがアイアンゴーレムのデータを集計、表示するようになります。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.CurrentCharacter(<span class="hljs-string">'100000'</span>)
+<span class="hljs-variable">$eblog</span>.AddNewEnemy(<span class="hljs-string">'アイアンゴーレム'</span>)
+</div></code></pre>
+<h3 id="removeenemy">RemoveEnemy</h3>
+<p>モンスターデータの削除</p>
+<ul>
+<li><code>RemoveEnemy([String]$enemy_name)</code></li>
+<li><code>RemoveEnemy([String]$enemy_name, [Bool]$delete_group)</code></li>
+<li><code>RemoveEnemy([Array]$enemy_list)</code></li>
+<li><code>RemoveEnemy([Array]$enemy_list, [Bool]$delete_group)</code></li>
+</ul>
+<p>カレントキャラクターのモンスターデータを削除します。</p>
+<p>引数で指定したモンスターデータを削除し、以降データを集計、表示しなくなります。<br>
+第二引数<code>$delete_group</code>に<code>$true</code>を渡すと、削除したモンスターがグループ設定されていた場合にそのグループ設定(設定のみでグループに所属している他のモンスターのデータは削除しません)も削除します。</p>
+<p>削除したいモンスターが複数いる場合は配列での指定もできます。</p>
+<h3 id="resetenemydata">ResetEnemyData</h3>
+<p>モンスターデータのリセット</p>
+<ul>
+<li><code>ResetEnemyData([String]$enemy_name)</code></li>
+</ul>
+<p>カレントキャラクターの指定したモンスターの狩りデータをリセットします。</p>
+<h3 id="addnewgroup">AddNewGroup</h3>
+<p>狩りデータのグループ表示設定の追加</p>
+<ul>
+<li><code>AddNewGroup([Array]$enemy_list)</code></li>
+</ul>
+<p>カレントキャラクターの狩りデータのグループ表示設定を追加します。<br>
+指定するモンスターは狩りデータ表示モンスターに登録されている必要があります。</p>
+<p>以下はカレントキャラクターの「リビングトーム」「フレイムゾンビ」「グレイブマミー」のグループ設定例です。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.AddNewGroup(<span class="hljs-selector-tag">@</span>(<span class="hljs-string">'リビングトーム'</span>, <span class="hljs-string">'フレイムゾンビ'</span>, <span class="hljs-string">'グレイブマミー'</span>))
+</div></code></pre>
+<p>設定以降「リビングトーム」「フレイムゾンビ」「グレイブマミー」のいずれかを倒した場合、画像のようにグループ設定したモンスターのデータがセットで表示されるようになります。</p>
+<p><img src="img/ebrl_logview02.png" alt="グループ表示"></p>
+<h3 id="removegroup">RemoveGroup</h3>
+<p>グループ設定の削除</p>
+<ul>
+<li><code>RemoveGroup([String]$enemy_name)</code></li>
+<li><code>RemoveGroup([String]$enemy_name, [Bool]$delete_group)</code></li>
+</ul>
+<p>カレントキャラクターのグループ設定から引数で指定したモンスターを削除します。</p>
+<p>第二引数<code>$delete_group</code>に<code>$true</code>を設定した場合、指定したモンスターが所属しているグループ自体を削除します。</p>
+<p>削除はグループ設定のみでモンスターデータは削除されません。<br>
+モンスターデータを削除したい場合は<code>RemoveEnemy</code>メソッドを使用してください。</p>
+<h3 id="addnewcharacter">AddNewCharacter</h3>
+<p>キャラクターの追加</p>
+<ul>
+<li><code>AddNewCharacter([String]$character_id)</code></li>
+</ul>
+<p>引数で指定したIDのキャラクターを設定に追加し、追加できた場合カレントキャラクターに設定されます。<br>
+ExtraモードのキャラクターはIDのあとに<code>EX</code>を付けてください。</p>
+<p>キャラクターを追加しただけだと何も表示しないので、追加で<code>AddNewEnemy</code>、<code>AddNewGroup</code>メソッドを使い監視モンスターの設定を行ってください。</p>
+<p>以下はExtraモードの<code>ID:100000</code>のキャラクターを追加し、監視モンスターの設定を行う例です。</p>
+<pre class="hljs"><code><div><span class="hljs-variable">$eblog</span>.AddNewCharacter(<span class="hljs-string">'100000ex'</span>)
+<span class="hljs-variable">$eblog</span>.AddNewEnemy(<span class="hljs-selector-tag">@</span>(<span class="hljs-string">'ドラゴンリザード'</span>, <span class="hljs-string">'アイアンゴーレム'</span>, <span class="hljs-string">'ベノムゴーレム'</span>, <span class="hljs-string">'リッチ'</span>))
+<span class="hljs-variable">$eblog</span>.AddNewGroup(<span class="hljs-selector-tag">@</span>(<span class="hljs-string">'アイアンゴーレム'</span>, <span class="hljs-string">'ベノムゴーレム'</span>))
+</div></code></pre>
+<h3 id="removecharacter">RemoveCharacter</h3>
+<p>キャラクターの削除</p>
+<ul>
+<li><code>RemoveCharacter([String]$character_id)</code></li>
+</ul>
+<p>引数で指定したIDのキャラクターを設定から削除し、以降ログファイルの読み込みをしなくなります。<br>
+また、モンスターデータやグループ設定等も全て削除されます。<br>
+Extraモードのキャラクターを指定するにはIDのあとに<code>EX</code>を付けてください。</p>
+
+</body>
+</html>
