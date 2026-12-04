@@ -2959,6 +2959,12 @@
 			}
 		}
 		var_num1 = var_95 . cnt
+		if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+			if var_98 . cnt = 0 {
+				if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_98 . cnt = 99
+				if ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_98 . cnt = 30
+			}
+		}
 		if var_93 . var_num1 = 1 {
 			if var_ex = 0 : var_209 . cnt = 0
 			if var_ex = 0 : var_210 . cnt = 0
@@ -2983,6 +2989,12 @@
 			}
 		}
 		var_num1 = var_85 . cnt
+		if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+			if var_192 . cnt = 0 {
+				if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_192 . cnt = 99
+				if ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_192 . cnt = 30
+			}
+		}
 		if var_93 . var_num1 = 1 {
 			if var_ex = 0 : var_213 . cnt = 0
 			if var_ex = 0 : var_214 . cnt = 0
@@ -2997,6 +3009,12 @@
 	loop
 	repeat 112
 		var_num1 = var_share85 . cnt
+		if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+			if var_share192 . cnt = 0 {
+				if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_share192 . cnt = 99
+				if ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_share192 . cnt = 30
+			}
+		}
 		if var_93 . var_num1 = 1 {
 			if var_ex = 0 : var_share213 . cnt = 0
 			if var_ex = 0 : var_share214 . cnt = 0
@@ -6104,7 +6122,6 @@ if var_exflag = 1 : pos 16, 240
 			repeat 32
 				if var_farmItem . cnt . 0 > 0 : var_farmItem . cnt . 3 = 0
 			loop
-			var_farmRights = 0
 			var_farmGrow = 74
 			var_570 = 0
 			var_artsCT = 0
@@ -11349,12 +11366,25 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 		mes "" + var_78 . var_84 + " " + var_423 . var_42 + "Ch\n‰r¥SP " + var_420 . var_42 + ""
 		return
 	}
-	if var_93 . var_163 = 7 {
+	if ( var_93 . var_163 = 7 ) {
 		if var_423 . var_42 > 0 {
 			var_84 = var_423 . var_42
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_422 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_422 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_422 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_423 . var_42 > 0 {
+			var_84 = var_423 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_252 . var_42 = 213 {
 		var_84 = var_422 . var_42
@@ -11595,6 +11625,19 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_401 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_401 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_401 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_403 . var_42 > 0 {
+			var_84 = var_403 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_253 . var_42 = 213 {
 		var_84 = var_401 . var_42
@@ -16907,6 +16950,19 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_98 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_98 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_98 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_99 . var_42 > 0 {
+			var_84 = var_99 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_95 . var_42 = 213 {
 		var_84 = var_98 . var_42
@@ -30325,6 +30381,19 @@ mes "è“®ƒZ[ƒuƒ{ƒ^ƒ“¨"
 			return
 		}
 	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_192 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_192 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_192 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_212 . var_42 > 0 {
+			var_84 = var_212 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
+	}
 	if var_85 . var_42 = 213 {
 		var_84 = var_192 . var_42
 		int var_moji2
@@ -35745,6 +35814,7 @@ var_39 . 31 = var_time
 	dim var_logY, 30
 	dim var_farmItem, 32, 10
 	dim var_pharmaBox, 60, 4
+	dim var_pharmaSet, 4
 	var_pharmaSelect = 99
 	return
 *label_850
@@ -40444,7 +40514,7 @@ if var_ex = 1 {
 		if var_144 = 1 {
 			pos 22, 183
 			gcopy 2, 160, 160, 16, 16
-			pos 201, 183
+			pos 210, 183
 			gcopy 2, 480, 912, 16, 16
 		}
 	}
@@ -40500,9 +40570,13 @@ if var_ex = 1 {
 					var_175 = 20
 				}
 			}
-			if ( ( var_225 + 16 ) > 201 ) & ( ( var_225 + 16 ) < ( 201 + 16 ) ) {
+			if ( ( var_225 + 16 ) > 210 ) & ( ( var_225 + 16 ) < ( 210 + 16 ) ) {
 				if ( var_330 = 0 ) & ( var_sharebox = 0 ) & ( var_farmbox = 0 ) {
 					var_farmbox = 1
+					var_pharmaSelect = 99
+					repeat 4
+						var_pharmaSet . cnt = 99
+					loop
 					func_DSPLAY 16
 					var_340 = 0
 					var_175 = 20
@@ -46773,6 +46847,19 @@ if var_ex = 1 {
 			mes "" + var_78 . var_84 + ""
 			return
 		}
+	}
+	if ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+		if ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_share192 . var_42 + "”­\n"
+		if ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_share192 . var_42 + "”­\n"
+		if ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_share192 . var_42 + "”­\n"
+		if ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+		if ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+		if var_share212 . var_42 > 0 {
+			var_84 = var_share212 . var_42
+			var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+		}
+		mes var_moji1
+		return
 	}
 	if var_share85 . var_42 = 213 {
 		var_84 = var_share192 . var_42
@@ -56394,21 +56481,31 @@ snd 1
 	var_num1 = 0
 	var_num2 = 0
 	repeat 60
-		if var_pharmaBox . cnt . 0 > 0 : continue
-		pos ( var_num1 * 16 ) + 90, ( var_num2 * 16 ) + 122
-		var_num3 = var_pharmaBox. cnt . 0
+		if var_pharmaBox . cnt . 0 = 0 : continue
+		var_num3 = var_pharmaBox . cnt . 0
 		var_target = cnt
-		if ( var_96 . var_num3 < 111 ) : gcopy 2, 160 - 16 + ( var_96 . var_num3 * 16 ), 128, 16, 16
+		pos ( var_num1 * 16 ) + 94, ( var_num2 * 16 ) + 122
+		if ( var_96 . var_num3 < 111 ) : gcopy 2, 144 + ( var_96 . var_num3 * 16 ), 128, 16, 16
 		if ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy 2, ( ( var_96 . var_num3 - 111 ) * 16 ), 496, 16, 16
 		if ( var_96 . var_num3 > 230 ) : gcopy 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
 		if var_pharmaSelect = var_target : gcopy 2, 144 + ( ( var_370 / 4 ) * 16 ), 400, 16, 16
-		pos ( var_num1 * 16 ) + 98, ( var_num2 * 16 ) + 132
-		color 128, 255, 255
+		color 255, 255, 0
 		mes "" + var_pharmaBox . var_target . 3 + ""
+		if var_pharmaBox . var_target . 2 > 0 {
+			pos ( var_num1 * 16 ) + 102, ( var_num2 * 16 ) + 132
+			color 128, 255, 255
+			mes "" + var_pharmaBox . var_target . 2 + ""
+		}
 		color 255, 255, 255
-		if ( var_186 > ( var_num1 * 16 + 90 ) ) & ( var_186 < ( var_num1 * 16 + 106 ) ) {
+		if ( var_186 > ( var_num1 * 16 + 94 ) ) & ( var_186 < ( var_num1 * 16 + 110 ) ) {
 			if ( var_187 > ( var_num2 * 16 + 122 ) ) & ( var_187 < ( var_num2 * 16 + 138 ) ) {
-				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaBox . var_target . 3 > 0 ) {
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSelect ! var_target ) {
+					var_pharmaSelect = var_target
+					func_DSPLAY 21
+					var_167 = 0
+					var_175 = 7
+				}
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSelect = var_target ) {
 					var_flag = 0
 					repeat 24
 						if var_95 . cnt = 0 { 
@@ -56421,6 +56518,7 @@ snd 1
 								var_pharmaBox . var_target . 1 = 0
 								var_pharmaBox . var_target . 2 = 0
 								var_pharmaBox . var_target . 3 = 0
+								if var_pharmaSelect = var_target : var_pharmaSelect = 99
 							}
 							var_flag = 1
 							break
@@ -56433,12 +56531,6 @@ snd 1
 						func_DSPLAY 14
 					}
 					var_167 = 0
-					var_175 = 7
-				}
-				if ( var_245 = 1 ) & ( var_175 = 0 ) {
-					if var_pharmaSelect = 99 : var_pharmaSelect = var_target : else : var_pharmaSelect = 99
-					func_DSPLAY 21
-					var_245 = 0
 					var_175 = 7
 				}
 			}
@@ -56476,16 +56568,16 @@ snd 1
 					if var_pharmaBox . cnt . 0 = 0 : var_target = cnt : break
 				loop
 			}
-			if var_target = 99 { 
+			if var_target = 99 {
 				var_278 = "@@ƒ{ƒbƒNƒX‚ªˆê”t‚Å‚·B"
 				var_279 = 20
 				func_DSPLAY 14
 			}
 			if var_target ! 99 {
-				var_pharmaBox . target . 0 = var_95 . var_42
-				var_pharmaBox . target . 1 = var_98 . var_42
-				var_pharmaBox . target . 2 = var_99 . var_42
-				var_pharmaBox . target . 3 + = 1
+				var_pharmaBox . var_target . 0 = var_95 . var_42
+				var_pharmaBox . var_target . 1 = var_98 . var_42
+				var_pharmaBox . var_target . 2 = var_99 . var_42
+				var_pharmaBox . var_target . 3 + = 1
 				var_95 . var_42 = 0
 				var_98 . var_42 = 0
 				var_99 . var_42 = 0
@@ -56497,4 +56589,71 @@ snd 1
 		var_itemuse = -1
 		var_175 = 10
 	}
+	repeat 4
+		color 40, 40, 60
+		boxf ( cnt * 22 + 114 ), 98, ( cnt * 22 + 130 ), 114
+		color 255, 255, 255
+		pos ( cnt * 22 + 114 ), 98
+		if var_pharmaSet . cnt ! 99 {
+			var_num1 = var_pharmaSet . cnt
+			if var_pharmaBox . var_num1 . 3 = 0 : var_pharmaSet . cnt = 99
+			if var_pharmaBox . var_num1 . 3 > 0 {
+				pos ( cnt * 22 + 114 ), 98
+				var_num3 = var_pharmaBox . var_num1 . 0
+				if ( var_96 . var_num3 < 111 ) : gcopy 2, 144 + ( var_96 . var_num3 * 16 ), 128, 16, 16
+				if ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy 2, ( ( var_96 . var_num3 - 111 ) * 16 ), 496, 16, 16
+				if ( var_96 . var_num3 > 230 ) : gcopy 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
+				color 255, 255, 0
+				mes "" + var_pharmaBox . var_num1 . 3 + ""
+				if var_pharmaBox . var_num1 . 2 > 0 {
+					pos ( cnt * 22 + 122 ), 106
+					color 128, 255, 255
+					mes "" + var_pharmaBox . var_num1 . 2 + ""
+				}
+				color 255, 255, 255
+			}
+		}
+		if ( cnt = 0 ) & ( var_pharmaSet . 0 = 99 ) {
+			gcopy 2, ( ( var_96 . 145 - 111 ) * 16 ), 496, 16, 16
+		}
+		if ( var_186 > ( cnt * 22 + 114 ) ) & ( var_186 < ( cnt * 22 + 130 ) ) {
+			if ( var_187 > 98 ) & ( var_187 < 114 ) {
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSelect ! 99 ) {
+					var_pharmaSet . cnt = var_pharmaSelect
+					var_pharmaSelect = 99
+					var_167 = 0
+					var_175 = 7
+					func_DSPLAY 21
+				}
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSet . cnt ! 99 ) {
+					var_pharmaSet . cnt = 99
+					var_167 = 0
+					var_175 = 7
+					func_DSPLAY 21
+				}
+			}
+		}
+	loop
+	boxf 210, 98, 244, 116
+	color 0, 0, 0
+	boxf 211, 99, 243, 115
+	color 255, 255, 255
+	pos 212, 100
+	mes "»–ò"
+	var_num1 = 0
+	repeat
+		if var_pharmaBox . var_num1 . 0 = 0 {
+			var_num2 = var_num1 + 1
+			if var_pharmaBox . var_num2 ! 0 {
+				repeat 4
+					var_pharmaBox . var_num1 . cnt = var_pharmaBox . var_num2 . cnt
+					if var_pharmaSet . cnt = var_num2 : var_pharmaSet . cnt = var_num1
+				loop
+				var_num1 = 0
+				continue
+			}
+		}
+		var_num1 + = 1
+		if var_num1 = 59 : break
+	loop
 	return

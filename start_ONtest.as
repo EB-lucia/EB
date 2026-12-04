@@ -2959,6 +2959,12 @@
 			}
 		}
 		var_num1 = var_95 . cnt
+		if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+			if var_98 . cnt = 0 {
+				if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_98 . cnt = 99
+				if ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_98 . cnt = 30
+			}
+		}
 		if var_93 . var_num1 = 1 {
 			if var_ex = 0 : var_209 . cnt = 0
 			if var_ex = 0 : var_210 . cnt = 0
@@ -2983,6 +2989,12 @@
 			}
 		}
 		var_num1 = var_85 . cnt
+		if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+			if var_192 . cnt = 0 {
+				if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_192 . cnt = 99
+				if ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_192 . cnt = 30
+			}
+		}
 		if var_93 . var_num1 = 1 {
 			if var_ex = 0 : var_213 . cnt = 0
 			if var_ex = 0 : var_214 . cnt = 0
@@ -2997,6 +3009,12 @@
 	loop
 	repeat 112
 		var_num1 = var_share85 . cnt
+		if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+			if var_share192 . cnt = 0 {
+				if ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_share192 . cnt = 99
+				if ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_share192 . cnt = 30
+			}
+		}
 		if var_93 . var_num1 = 1 {
 			if var_ex = 0 : var_share213 . cnt = 0
 			if var_ex = 0 : var_share214 . cnt = 0
@@ -6104,7 +6122,6 @@ if var_exflag = 1 : pos 16, 240
 			repeat 32
 				if var_farmItem . cnt . 0 > 0 : var_farmItem . cnt . 3 = 0
 			loop
-			var_farmRights = 0
 			var_farmGrow = 74
 			var_570 = 0
 			var_artsCT = 0
@@ -35797,6 +35814,7 @@ var_39 . 31 = var_time
 	dim var_logY, 30
 	dim var_farmItem, 32, 10
 	dim var_pharmaBox, 60, 4
+	dim var_pharmaSet, 4
 	var_pharmaSelect = 99
 	return
 *label_850
@@ -40496,7 +40514,7 @@ if var_ex = 1 {
 		if var_144 = 1 {
 			pos 22, 183
 			gcopy 2, 160, 160, 16, 16
-			pos 201, 183
+			pos 210, 183
 			gcopy 2, 480, 912, 16, 16
 		}
 	}
@@ -40552,9 +40570,13 @@ if var_ex = 1 {
 					var_175 = 20
 				}
 			}
-			if ( ( var_225 + 16 ) > 201 ) & ( ( var_225 + 16 ) < ( 201 + 16 ) ) {
+			if ( ( var_225 + 16 ) > 210 ) & ( ( var_225 + 16 ) < ( 210 + 16 ) ) {
 				if ( var_330 = 0 ) & ( var_sharebox = 0 ) & ( var_farmbox = 0 ) {
 					var_farmbox = 1
+					var_pharmaSelect = 99
+					repeat 4
+						var_pharmaSet . cnt = 99
+					loop
 					func_DSPLAY 16
 					var_340 = 0
 					var_175 = 20
@@ -56459,21 +56481,31 @@ snd 1
 	var_num1 = 0
 	var_num2 = 0
 	repeat 60
-		if var_pharmaBox . cnt . 0 > 0 : continue
-		pos ( var_num1 * 16 ) + 90, ( var_num2 * 16 ) + 122
-		var_num3 = var_pharmaBox. cnt . 0
+		if var_pharmaBox . cnt . 0 = 0 : continue
+		var_num3 = var_pharmaBox . cnt . 0
 		var_target = cnt
-		if ( var_96 . var_num3 < 111 ) : gcopy 2, 160 - 16 + ( var_96 . var_num3 * 16 ), 128, 16, 16
+		pos ( var_num1 * 16 ) + 94, ( var_num2 * 16 ) + 122
+		if ( var_96 . var_num3 < 111 ) : gcopy 2, 144 + ( var_96 . var_num3 * 16 ), 128, 16, 16
 		if ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy 2, ( ( var_96 . var_num3 - 111 ) * 16 ), 496, 16, 16
 		if ( var_96 . var_num3 > 230 ) : gcopy 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
 		if var_pharmaSelect = var_target : gcopy 2, 144 + ( ( var_370 / 4 ) * 16 ), 400, 16, 16
-		pos ( var_num1 * 16 ) + 98, ( var_num2 * 16 ) + 132
-		color 128, 255, 255
+		color 255, 255, 0
 		mes "" + var_pharmaBox . var_target . 3 + ""
+		if var_pharmaBox . var_target . 2 > 0 {
+			pos ( var_num1 * 16 ) + 102, ( var_num2 * 16 ) + 132
+			color 128, 255, 255
+			mes "" + var_pharmaBox . var_target . 2 + ""
+		}
 		color 255, 255, 255
-		if ( var_186 > ( var_num1 * 16 + 90 ) ) & ( var_186 < ( var_num1 * 16 + 106 ) ) {
+		if ( var_186 > ( var_num1 * 16 + 94 ) ) & ( var_186 < ( var_num1 * 16 + 110 ) ) {
 			if ( var_187 > ( var_num2 * 16 + 122 ) ) & ( var_187 < ( var_num2 * 16 + 138 ) ) {
-				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaBox . var_target . 3 > 0 ) {
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSelect ! var_target ) {
+					var_pharmaSelect = var_target
+					func_DSPLAY 21
+					var_167 = 0
+					var_175 = 7
+				}
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSelect = var_target ) {
 					var_flag = 0
 					repeat 24
 						if var_95 . cnt = 0 { 
@@ -56486,6 +56518,7 @@ snd 1
 								var_pharmaBox . var_target . 1 = 0
 								var_pharmaBox . var_target . 2 = 0
 								var_pharmaBox . var_target . 3 = 0
+								if var_pharmaSelect = var_target : var_pharmaSelect = 99
 							}
 							var_flag = 1
 							break
@@ -56498,12 +56531,6 @@ snd 1
 						func_DSPLAY 14
 					}
 					var_167 = 0
-					var_175 = 7
-				}
-				if ( var_245 = 1 ) & ( var_175 = 0 ) {
-					if var_pharmaSelect = 99 : var_pharmaSelect = var_target : else : var_pharmaSelect = 99
-					func_DSPLAY 21
-					var_245 = 0
 					var_175 = 7
 				}
 			}
@@ -56541,16 +56568,16 @@ snd 1
 					if var_pharmaBox . cnt . 0 = 0 : var_target = cnt : break
 				loop
 			}
-			if var_target = 99 { 
+			if var_target = 99 {
 				var_278 = "　　ボックスが一杯です。"
 				var_279 = 20
 				func_DSPLAY 14
 			}
 			if var_target ! 99 {
-				var_pharmaBox . target . 0 = var_95 . var_42
-				var_pharmaBox . target . 1 = var_98 . var_42
-				var_pharmaBox . target . 2 = var_99 . var_42
-				var_pharmaBox . target . 3 + = 1
+				var_pharmaBox . var_target . 0 = var_95 . var_42
+				var_pharmaBox . var_target . 1 = var_98 . var_42
+				var_pharmaBox . var_target . 2 = var_99 . var_42
+				var_pharmaBox . var_target . 3 + = 1
 				var_95 . var_42 = 0
 				var_98 . var_42 = 0
 				var_99 . var_42 = 0
@@ -56561,5 +56588,202 @@ snd 1
 		var_167 = 0
 		var_itemuse = -1
 		var_175 = 10
+	}
+	repeat 4
+		color 40, 40, 60
+		boxf ( cnt * 22 + 114 ), 98, ( cnt * 22 + 130 ), 114
+		color 255, 255, 255
+		pos ( cnt * 22 + 114 ), 98
+		if var_pharmaSet . cnt ! 99 {
+			var_num1 = var_pharmaSet . cnt
+			if var_pharmaBox . var_num1 . 3 = 0 : var_pharmaSet . cnt = 99
+			if var_pharmaBox . var_num1 . 3 > 0 {
+				pos ( cnt * 22 + 114 ), 98
+				var_num3 = var_pharmaBox . var_num1 . 0
+				if ( var_96 . var_num3 < 111 ) : gcopy 2, 144 + ( var_96 . var_num3 * 16 ), 128, 16, 16
+				if ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy 2, ( ( var_96 . var_num3 - 111 ) * 16 ), 496, 16, 16
+				if ( var_96 . var_num3 > 230 ) : gcopy 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
+				color 255, 255, 0
+				mes "" + var_pharmaBox . var_num1 . 3 + ""
+				if var_pharmaBox . var_num1 . 2 > 0 {
+					pos ( cnt * 22 + 122 ), 106
+					color 128, 255, 255
+					mes "" + var_pharmaBox . var_num1 . 2 + ""
+				}
+				color 255, 255, 255
+			}
+		}
+		if ( cnt = 0 ) & ( var_pharmaSet . 0 = 99 ) {
+			gcopy 2, ( ( var_96 . 145 - 111 ) * 16 ), 496, 16, 16
+		}
+		if ( var_186 > ( cnt * 22 + 114 ) ) & ( var_186 < ( cnt * 22 + 130 ) ) {
+			if ( var_187 > 98 ) & ( var_187 < 114 ) {
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSelect ! 99 ) {
+					var_pharmaSet . cnt = var_pharmaSelect
+					var_pharmaSelect = 99
+					func_DSPLAY 21
+					var_167 = 0
+					var_175 = 7
+				}
+				if ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaSet . cnt ! 99 ) {
+					var_pharmaSet . cnt = 99
+					var_167 = 0
+					var_175 = 7
+					func_DSPLAY 21
+				}
+			}
+		}
+	loop
+	var_num1 = 0
+	if ( var_186 > 210 ) & ( var_186 < 232 ) & ( var_187 > 98 ) & ( var_187 < 112 ) & ( var_167 = 1 )  {
+		if var_175 = 0 {
+			gosub * label_farm_pharmacy
+			var_167 = 0
+			var_175 = 15
+		}
+		var_num1 = 1
+		color 100, 100, 100
+	}
+	boxf 210, 98, 232, 112
+	color 0, 0, 0
+	boxf 211, 99, 231, 111
+	color 255, 255, 255
+	if var_num1 = 1 : color 100, 100, 100
+	pos 212, 100
+	mes "製薬"
+	var_num1 = 0
+	repeat
+		if var_pharmaBox . var_num1 . 0 = 0 {
+			var_num2 = var_num1 + 1
+			if var_pharmaBox . var_num2 ! 0 {
+				repeat 4
+					var_pharmaBox . var_num1 . cnt = var_pharmaBox . var_num2 . cnt
+					if var_pharmaSet . cnt = var_num2 : var_pharmaSet . cnt = var_num1
+				loop
+				var_num1 = 0
+				continue
+			}
+		}
+		var_num1 + = 1
+		if var_num1 = 59 : break
+	loop
+	return
+*label_farm_pharmacy
+	var_num1 = 0
+	var_num2 = 0
+	var_num3 = 0
+	var_flag = 0
+	if ( var_pharmaSet . 0 = 99 ) {
+		repeat 60
+			if var_pharmaBox . cnt . 0 = 145 : var_pharmaSet . 0 = 145
+		loop
+	}
+	if ( var_pharmaSet . 0 = 99 ) {
+		if var_101 . 145 > var_68 {
+			var_278 = "　　　お金が足りません。"
+			var_279 = 15
+			func_DSPLAY 14
+			return
+		}
+		var_68 - = var_101 . 145
+	}
+	repeat 4
+		var_target = var_pharmaSet . cnt
+		if ( cnt = 0 ) & ( var_target ! 99 ) & ( var_pharmaBox . var_target . 0 ! 145 ) {
+			var_278 = "1枠目に空き瓶を置きましょう"
+			var_279 = 15
+			func_DSPLAY 14
+			return
+		}
+		if ( cnt = 0 ) | ( var_target = 99 ) : continue
+		var_61 = var_pharmaBox . var_target . 0
+		if var_93 . var_61 = 9 {
+			var_num1 + = ( var_91 . var_61 ) + var_pharmaBox . var_target . 1
+			var_num2 + = ( var_92 . var_61 ) + var_pharmaBox . var_target . 1
+			var_num3 + = ( var_94 . var_61 ) + var_pharmaBox . var_target . 1
+			if var_61 = 178 {
+				var_num1 = var_num1 * 2
+				var_num2 = var_num2 * 2
+				var_num3 = var_num3 * 2
+			}
+			if ( var_flag = 0 ) & ( var_61 = 327 ) {
+				var_flag = 327
+				var_num3 + = ( var_94 . var_61 ) * var_pharmaBox . var_target . 1
+			}
+		}
+	loop
+	if var_num1 + var_num2 + var_num3 = 0 {
+		var_278 = "　薬の材料を入れましょう"
+		var_279 = 15
+		func_DSPLAY 14
+		return
+	}
+	if var_num1 + var_num2 + var_num3 > 1 {
+		var_61 = 397
+		if var_flag = 0 {
+			if ( var_num1 > 0 ) & ( var_num2 = 0 ) & ( var_num3 = 0 ) : var_61 = 7		//ジェムポ
+			if ( var_num1 > 5 ) & ( var_num2 = 0 ) & ( var_num3 = 0 ) : var_61 = 6		//ヒルポ
+			if ( var_num1 > 0 ) & ( var_num2 = 0 ) & ( var_num3 > 0 ) : var_61 = 398	//リジェポ
+			if ( var_num1 = 0 ) & ( var_num2 > 0 ) & ( var_num3 = 0 ) : var_61 = 8		//キュアポ
+			if ( var_num1 = 0 ) & ( var_num2 > 0 ) & ( var_num3 > 0 ) : var_61 = 147	//マイポ
+			if ( var_num1 = 0 ) & ( var_num2 = 0 ) & ( var_num3 > 5 ) : var_61 = 327	//火薬
+			if ( var_num1 > 5 ) & ( var_num2 = 0 ) & ( var_num3 > 5 ) : var_61 = 107	//アスポ
+			if ( var_num1 = 0 ) & ( var_num2 > 5 ) & ( var_num3 > 5 ) : var_61 = 108	//秘薬
+		}
+		if var_flag = 327 {
+			if ( var_num1 = 0 ) & ( var_num2 = 0 ) & ( var_num3 > 0 ) : var_61 = 328	//バスポ
+		}
+		var_count = 0
+		if var_61 = 397 {
+			var_count = var_num1 + var_num2 + var_num3
+		}
+		if ( var_61 = 6 ) & ( var_num1 > 10 ) : var_count + = 1
+		if ( var_61 = 8 ) & ( var_num2 > 2 ) : var_count + = 1
+		if ( var_61 = 8 ) & ( var_num2 > 5 ) : var_count + = 1
+		if ( var_61 = 8 ) & ( var_num2 > 8 ) : var_count + = 1
+		if ( var_61 = 8 ) & ( var_num2 > 11 ) : var_count + = 1
+		if ( var_61 = 107 ) & ( var_num1 > 7 ) : var_count + = 1
+		if ( var_61 = 147 ) & ( var_num2 > 7 ) : var_count + = 1
+		if ( var_61 = 327 ) & ( var_num3 > 6 ) : var_count + = 1
+		if ( var_61 = 327 ) & ( var_num3 > 9 ) : var_count + = 1
+		if ( var_61 = 328 ) & ( var_num3 > 10 ) : var_count + = 1
+		if ( var_61 = 328 ) & ( var_num3 > 20 ) : var_count + = 1
+		var_target = 99
+		repeat 60
+			if ( var_pharmaBox . cnt . 0 = var_61 ) & ( var_pharmaBox . cnt . 1 = var_count ) {
+				var_target = cnt
+				break
+			}
+		loop
+		if var_target = 99 {
+			repeat 60
+				if var_pharmaBox . cnt . 0 = 0 : var_target = cnt : break
+			loop
+		}
+		if var_target = 99 {
+			var_278 = "ボックスの空きがありません。"
+			var_279 = 15
+			func_DSPLAY 14
+			return
+		}
+		var_pharmaBox . var_target . 0 = var_61
+		var_pharmaBox . var_target . 1 = var_count
+		var_pharmaBox . var_target . 2 = 0
+		var_pharmaBox . var_target . 3 + = 1
+		repeat 4
+			if var_pharmaSet . cnt = 99 : continue
+			var_target = var_pharmaSet . cnt
+			var_61 = var_pharmaBox . var_target . 0
+			if ( var_61 ! 145 ) & ( var_93 . var_61 ! 9 ) : continue
+			var_pharmaBox . var_target . 3 - = 1
+			if var_pharmaBox . var_target . 3 < 1 {
+				var_pharmaBox . var_target . 0 = 0
+				var_pharmaBox . var_target . 1 = 0
+				var_pharmaBox . var_target . 2 = 0
+				var_pharmaBox . var_target . 3 = 0
+				if var_pharmaSelect = var_target : var_pharmaSelect = 99
+			}
+		loop
+		func_DSPLAY 11
 	}
 	return

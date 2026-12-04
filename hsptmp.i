@@ -3028,6 +3028,12 @@ var_211 . cnt@hsp = 0
 }
 }
 var_num1 = var_95 . cnt@hsp
+if@hsp ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+if@hsp var_98 . cnt@hsp = 0 {
+if@hsp ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_98 . cnt@hsp = 99
+if@hsp ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_98 . cnt@hsp = 30
+}
+}
 if@hsp var_93 . var_num1 = 1 {
 if@hsp var_ex = 0 : var_209 . cnt@hsp = 0
 if@hsp var_ex = 0 : var_210 . cnt@hsp = 0
@@ -3052,6 +3058,12 @@ var_215 . cnt@hsp = 0
 }
 }
 var_num1 = var_85 . cnt@hsp
+if@hsp ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+if@hsp var_192 . cnt@hsp = 0 {
+if@hsp ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_192 . cnt@hsp = 99
+if@hsp ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_192 . cnt@hsp = 30
+}
+}
 if@hsp var_93 . var_num1 = 1 {
 if@hsp var_ex = 0 : var_213 . cnt@hsp = 0
 if@hsp var_ex = 0 : var_214 . cnt@hsp = 0
@@ -3066,6 +3078,12 @@ var_215 . cnt@hsp = 0
 loop@hsp
 repeat@hsp 112
 var_num1 = var_share85 . cnt@hsp
+if@hsp ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 366 ) | ( var_num1 = 367 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) {
+if@hsp var_share192 . cnt@hsp = 0 {
+if@hsp ( var_num1 = 356 ) | ( var_num1 = 357 ) | ( var_num1 = 393 ) | ( var_num1 = 394 ) : var_share192 . cnt@hsp = 99
+if@hsp ( var_num1 = 366 ) | ( var_num1 = 367 ) : var_share192 . cnt@hsp = 30
+}
+}
 if@hsp var_93 . var_num1 = 1 {
 if@hsp var_ex = 0 : var_share213 . cnt@hsp = 0
 if@hsp var_ex = 0 : var_share214 . cnt@hsp = 0
@@ -6173,7 +6191,6 @@ loop@hsp
 repeat@hsp 32
 if@hsp var_farmitem . cnt@hsp . 0 > 0 : var_farmitem . cnt@hsp . 3 = 0
 loop@hsp
-var_farmrights = 0
 var_farmgrow = 74
 var_570 = 0
 var_artsct = 0
@@ -11418,12 +11435,25 @@ var_84 = var_422 . var_42
 mes@hsp "" + var_78 . var_84 + " " + var_423 . var_42 + "Ch\n‰r¥SP " + var_420 . var_42 + ""
 return@hsp
 }
-if@hsp var_93 . var_163 = 7 {
+if@hsp ( var_93 . var_163 = 7 ) {
 if@hsp var_423 . var_42 > 0 {
 var_84 = var_423 . var_42
 mes@hsp "" + var_78 . var_84 + ""
 return@hsp
 }
+}
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_422 . var_42 + "”­\n"
+if@hsp ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_422 . var_42 + "”­\n"
+if@hsp ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_422 . var_42 + "”­\n"
+if@hsp ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+if@hsp ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+if@hsp var_423 . var_42 > 0 {
+var_84 = var_423 . var_42
+var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+}
+mes@hsp var_moji1
+return@hsp
 }
 if@hsp var_252 . var_42 = 213 {
 var_84 = var_422 . var_42
@@ -11664,6 +11694,19 @@ var_84 = var_403 . var_42
 mes@hsp "" + var_78 . var_84 + ""
 return@hsp
 }
+}
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_401 . var_42 + "”­\n"
+if@hsp ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_401 . var_42 + "”­\n"
+if@hsp ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_401 . var_42 + "”­\n"
+if@hsp ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+if@hsp ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+if@hsp var_403 . var_42 > 0 {
+var_84 = var_403 . var_42
+var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+}
+mes@hsp var_moji1
+return@hsp
 }
 if@hsp var_253 . var_42 = 213 {
 var_84 = var_401 . var_42
@@ -16976,6 +17019,19 @@ var_84 = var_99 . var_42
 mes@hsp "" + var_78 . var_84 + ""
 return@hsp
 }
+}
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_98 . var_42 + "”­\n"
+if@hsp ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_98 . var_42 + "”­\n"
+if@hsp ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_98 . var_42 + "”­\n"
+if@hsp ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+if@hsp ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+if@hsp var_99 . var_42 > 0 {
+var_84 = var_99 . var_42
+var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+}
+mes@hsp var_moji1
+return@hsp
 }
 if@hsp var_95 . var_42 = 213 {
 var_84 = var_98 . var_42
@@ -30394,6 +30450,19 @@ mes@hsp "" + var_78 . var_84 + ""
 return@hsp
 }
 }
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_192 . var_42 + "”­\n"
+if@hsp ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_192 . var_42 + "”­\n"
+if@hsp ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_192 . var_42 + "”­\n"
+if@hsp ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+if@hsp ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+if@hsp var_212 . var_42 > 0 {
+var_84 = var_212 . var_42
+var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+}
+mes@hsp var_moji1
+return@hsp
+}
 if@hsp var_85 . var_42 = 213 {
 var_84 = var_192 . var_42
 int@hsp var_moji2
@@ -35814,6 +35883,7 @@ dim@hsp var_logx, 30
 dim@hsp var_logy, 30
 dim@hsp var_farmitem, 32, 10
 dim@hsp var_pharmabox, 60, 4
+dim@hsp var_pharmaset, 4
 var_pharmaselect = 99
 return@hsp
 *label_850
@@ -40513,7 +40583,7 @@ gcopy@hsp 2, 208, 496, 16, 16
 if@hsp var_144 = 1 {
 pos@hsp 22, 183
 gcopy@hsp 2, 160, 160, 16, 16
-pos@hsp 201, 183
+pos@hsp 210, 183
 gcopy@hsp 2, 480, 912, 16, 16
 }
 }
@@ -40569,9 +40639,13 @@ var_340 = 0
 var_175 = 20
 }
 }
-if@hsp ( ( var_225 + 16 ) > 201 ) & ( ( var_225 + 16 ) < ( 201 + 16 ) ) {
+if@hsp ( ( var_225 + 16 ) > 210 ) & ( ( var_225 + 16 ) < ( 210 + 16 ) ) {
 if@hsp ( var_330 = 0 ) & ( var_sharebox = 0 ) & ( var_farmbox = 0 ) {
 var_farmbox = 1
+var_pharmaselect = 99
+repeat@hsp 4
+var_pharmaset . cnt@hsp = 99
+loop@hsp
 func_dsplay 16
 var_340 = 0
 var_175 = 20
@@ -46842,6 +46916,19 @@ var_84 = var_share212 . var_42
 mes@hsp "" + var_78 . var_84 + ""
 return@hsp
 }
+}
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) | ( var_61 = 366 ) | ( var_61 = 367 ) | ( var_61 = 393 ) | ( var_61 = 394 ) {
+if@hsp ( var_61 = 356 ) | ( var_61 = 357 ) : var_moji1 = "“Ob’e" + var_share192 . var_42 + "”­\n"
+if@hsp ( var_61 = 366 ) | ( var_61 = 367 ) : var_moji1 = "“S‚Ìƒ{ƒ‹ƒg" + var_share192 . var_42 + "”­\n"
+if@hsp ( var_61 = 393 ) | ( var_61 = 394 ) : var_moji1 = "‚‘¬“Ob’e" + var_share192 . var_42 + "”­\n"
+if@hsp ( var_61 = 356 ) | ( var_61 = 366 ) | ( var_61 = 393 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh\n"
+if@hsp ( var_61 = 357 ) | ( var_61 = 367 ) | ( var_61 = 394 ) : var_moji1 = var_moji1 + "‚ÌƒfƒB[ƒh‘©\n"
+if@hsp var_share212 . var_42 > 0 {
+var_84 = var_share212 . var_42
+var_moji1 = var_moji1 + "" + var_78 . var_84 + ""
+}
+mes@hsp var_moji1
+return@hsp
 }
 if@hsp var_share85 . var_42 = 213 {
 var_84 = var_share192 . var_42
@@ -56463,21 +56550,31 @@ gcopy@hsp 2, 400, 0, 160, 16 * 8
 var_num1 = 0
 var_num2 = 0
 repeat@hsp 60
-if@hsp var_pharmabox . cnt@hsp . 0 > 0 : continue@hsp
-pos@hsp ( var_num1 * 16 ) + 90, ( var_num2 * 16 ) + 122
-var_num3 = var_pharmabox. cnt@hsp . 0
+if@hsp var_pharmabox . cnt@hsp . 0 = 0 : continue@hsp
+var_num3 = var_pharmabox . cnt@hsp . 0
 var_target = cnt@hsp
-if@hsp ( var_96 . var_num3 < 111 ) : gcopy@hsp 2, 160 - 16 + ( var_96 . var_num3 * 16 ), 128, 16, 16
+pos@hsp ( var_num1 * 16 ) + 94, ( var_num2 * 16 ) + 122
+if@hsp ( var_96 . var_num3 < 111 ) : gcopy@hsp 2, 144 + ( var_96 . var_num3 * 16 ), 128, 16, 16
 if@hsp ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy@hsp 2, ( ( var_96 . var_num3 - 111 ) * 16 ), 496, 16, 16
 if@hsp ( var_96 . var_num3 > 230 ) : gcopy@hsp 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
 if@hsp var_pharmaselect = var_target : gcopy@hsp 2, 144 + ( ( var_370 / 4 ) * 16 ), 400, 16, 16
-pos@hsp ( var_num1 * 16 ) + 98, ( var_num2 * 16 ) + 132
-color@hsp 128, 255, 255
+color@hsp 255, 255, 0
 mes@hsp "" + var_pharmabox . var_target . 3 + ""
+if@hsp var_pharmabox . var_target . 2 > 0 {
+pos@hsp ( var_num1 * 16 ) + 102, ( var_num2 * 16 ) + 132
+color@hsp 128, 255, 255
+mes@hsp "" + var_pharmabox . var_target . 2 + ""
+}
 color@hsp 255, 255, 255
-if@hsp ( var_186 > ( var_num1 * 16 + 90 ) ) & ( var_186 < ( var_num1 * 16 + 106 ) ) {
+if@hsp ( var_186 > ( var_num1 * 16 + 94 ) ) & ( var_186 < ( var_num1 * 16 + 110 ) ) {
 if@hsp ( var_187 > ( var_num2 * 16 + 122 ) ) & ( var_187 < ( var_num2 * 16 + 138 ) ) {
-if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmabox . var_target . 3 > 0 ) {
+if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaselect ! var_target ) {
+var_pharmaselect = var_target
+func_dsplay 21
+var_167 = 0
+var_175 = 7
+}
+if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaselect = var_target ) {
 var_flag = 0
 repeat@hsp 24
 if@hsp var_95 . cnt@hsp = 0 { 
@@ -56490,6 +56587,7 @@ var_pharmabox . var_target . 0 = 0
 var_pharmabox . var_target . 1 = 0
 var_pharmabox . var_target . 2 = 0
 var_pharmabox . var_target . 3 = 0
+if@hsp var_pharmaselect = var_target : var_pharmaselect = 99
 }
 var_flag = 1
 break@hsp
@@ -56502,12 +56600,6 @@ var_279 = 20
 func_dsplay 14
 }
 var_167 = 0
-var_175 = 7
-}
-if@hsp ( var_245 = 1 ) & ( var_175 = 0 ) {
-if@hsp var_pharmaselect = 99 : var_pharmaselect = var_target : else@hsp : var_pharmaselect = 99
-func_dsplay 21
-var_245 = 0
 var_175 = 7
 }
 }
@@ -56545,16 +56637,16 @@ repeat@hsp 60
 if@hsp var_pharmabox . cnt@hsp . 0 = 0 : var_target = cnt@hsp : break@hsp
 loop@hsp
 }
-if@hsp var_target = 99 { 
+if@hsp var_target = 99 {
 var_278 = "@@ƒ{ƒbƒNƒX‚ªˆê”t‚Å‚·B"
 var_279 = 20
 func_dsplay 14
 }
 if@hsp var_target ! 99 {
-var_pharmabox . target . 0 = var_95 . var_42
-var_pharmabox . target . 1 = var_98 . var_42
-var_pharmabox . target . 2 = var_99 . var_42
-var_pharmabox . target . 3 + = 1
+var_pharmabox . var_target . 0 = var_95 . var_42
+var_pharmabox . var_target . 1 = var_98 . var_42
+var_pharmabox . var_target . 2 = var_99 . var_42
+var_pharmabox . var_target . 3 + = 1
 var_95 . var_42 = 0
 var_98 . var_42 = 0
 var_99 . var_42 = 0
@@ -56566,4 +56658,71 @@ var_167 = 0
 var_itemuse = -1
 var_175 = 10
 }
+repeat@hsp 4
+color@hsp 40, 40, 60
+boxf@hsp ( cnt@hsp * 22 + 114 ), 98, ( cnt@hsp * 22 + 130 ), 114
+color@hsp 255, 255, 255
+pos@hsp ( cnt@hsp * 22 + 114 ), 98
+if@hsp var_pharmaset . cnt@hsp ! 99 {
+var_num1 = var_pharmaset . cnt@hsp
+if@hsp var_pharmabox . var_num1 . 3 = 0 : var_pharmaset . cnt@hsp = 99
+if@hsp var_pharmabox . var_num1 . 3 > 0 {
+pos@hsp ( cnt@hsp * 22 + 114 ), 98
+var_num3 = var_pharmabox . var_num1 . 0
+if@hsp ( var_96 . var_num3 < 111 ) : gcopy@hsp 2, 144 + ( var_96 . var_num3 * 16 ), 128, 16, 16
+if@hsp ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy@hsp 2, ( ( var_96 . var_num3 - 111 ) * 16 ), 496, 16, 16
+if@hsp ( var_96 . var_num3 > 230 ) : gcopy@hsp 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
+color@hsp 255, 255, 0
+mes@hsp "" + var_pharmabox . var_num1 . 3 + ""
+if@hsp var_pharmabox . var_num1 . 2 > 0 {
+pos@hsp ( cnt@hsp * 22 + 122 ), 106
+color@hsp 128, 255, 255
+mes@hsp "" + var_pharmabox . var_num1 . 2 + ""
+}
+color@hsp 255, 255, 255
+}
+}
+if@hsp ( cnt@hsp = 0 ) & ( var_pharmaset . 0 = 99 ) {
+gcopy@hsp 2, ( ( var_96 . 145 - 111 ) * 16 ), 496, 16, 16
+}
+if@hsp ( var_186 > ( cnt@hsp * 22 + 114 ) ) & ( var_186 < ( cnt@hsp * 22 + 130 ) ) {
+if@hsp ( var_187 > 98 ) & ( var_187 < 114 ) {
+if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaselect ! 99 ) {
+var_pharmaset . cnt@hsp = var_pharmaselect
+var_pharmaselect = 99
+var_167 = 0
+var_175 = 7
+func_dsplay 21
+}
+if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaset . cnt@hsp ! 99 ) {
+var_pharmaset . cnt@hsp = 99
+var_167 = 0
+var_175 = 7
+func_dsplay 21
+}
+}
+}
+loop@hsp
+boxf@hsp 210, 98, 244, 116
+color@hsp 0, 0, 0
+boxf@hsp 211, 99, 243, 115
+color@hsp 255, 255, 255
+pos@hsp 212, 100
+mes@hsp "»–ò"
+var_num1 = 0
+repeat@hsp
+if@hsp var_pharmabox . var_num1 . 0 = 0 {
+var_num2 = var_num1 + 1
+if@hsp var_pharmabox . var_num2 ! 0 {
+repeat@hsp 4
+var_pharmabox . var_num1 . cnt@hsp = var_pharmabox . var_num2 . cnt@hsp
+if@hsp var_pharmaset . cnt@hsp = var_num2 : var_pharmaset . cnt@hsp = var_num1
+loop@hsp
+var_num1 = 0
+continue@hsp
+}
+}
+var_num1 + = 1
+if@hsp var_num1 = 59 : break@hsp
+loop@hsp
 return@hsp
