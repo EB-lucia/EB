@@ -916,10 +916,10 @@ func_aplsel " Exorcism Breathe", 0
 if@hsp stat@hsp = 0 : end@hsp
 func_aplsel "EBマーケットアプリ", 0
 if@hsp stat@hsp = 0 : end@hsp
-title@hsp " Exorcism Breathe ver1.55 + ex1.66b"
-var_38 = " Exorcism Breathe ver1.55 + ex1.66b"
+title@hsp " Exorcism Breathe ver1.55 + ex1.67"
+var_38 = " Exorcism Breathe ver1.55 + ex1.67"
 var_vernm = 193
-var_verex = 166
+var_verex = 167
 var_itemnum = 404	
 dim@hsp var_39, 256
 var_39 . 85 = 250
@@ -955,6 +955,7 @@ dim@hsp var_55, 32
 dim@hsp var_56, 32
 dim@hsp var_57, 32
 dim@hsp var_58, 256, 32
+sdim@hsp var_blesslog, 4096
 repeat@hsp 32
 var_54 . cnt@hsp = 0
 var_55 . cnt@hsp = 0
@@ -3840,7 +3841,7 @@ objsize@hsp 192 * var_39 . 44, 32
 pos@hsp 40 * var_39 . 44, 223 * var_39 . 44
 var_146 = ""
 strlen@hsp var_num1, var_174
-var_num1 = 64 - var_num1
+var_num1 = 64 - var_num1 - 1
 input@hsp var_146, 192 * var_39 . 44, 32, var_num1
 var_233 = 1
 var_42 = var_97 . var_142
@@ -4740,7 +4741,7 @@ objsize@hsp 150
 pos@hsp 130, 202
 mes@hsp "メッセージ"
 strlen@hsp var_num1, var_174
-var_num1 = 64 - 6 - var_num1
+var_num1 = 64 - 6 - var_num1 - 1
 input@hsp var_146, 150, 24, var_num1
 objsize@hsp 100
 pos@hsp 280, 212
@@ -10342,12 +10343,8 @@ var_411 = 0
 }
 if@hsp ( var_270 = 1 ) & ( var_175 = 0 ) & ( var_167 = 1 ) {
 if@hsp ( var_186 > ( var_64 + 240 ) ) & ( var_186 < ( var_64 + 256 ) ) & ( var_187 > ( var_65 - 2 ) ) & ( var_187 < ( var_65 + 4 ) ) {
-if@hsp var_39 . 62 = 0 {
-var_39 . 62 = 1
-}
-else@hsp {
-var_39 . 62 = 0
-}
+var_39 . 62 + = 1
+if@hsp var_39 . 62 > 2 : var_39 . 62 = 0
 var_175 = 10
 func_dsplay 21
 }
@@ -10450,6 +10447,7 @@ gmode@hsp 2
 pos@hsp var_64 + 240, var_65 - 2
 if@hsp var_39 . 62 = 0 : gcopy@hsp 2, 224, 384, 16, 16
 if@hsp var_39 . 62 = 1 : gcopy@hsp 2, 240, 384, 16, 16
+if@hsp var_39 . 62 = 2 : gcopy@hsp 2, 192, 912, 16, 16
 }
 gmode@hsp 2
 return@hsp
@@ -31961,6 +31959,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_103 . 0 < 25000 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<SS BLESS>" + var_42 + "\n" + var_blesslog
 var_103 . 0 = 29999
 var_104 . 0 = 29999
 func_dsplay 56
@@ -31987,6 +31986,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_103 . 1 < 25000 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<FS BLESS>" + var_42 + "\n" + var_blesslog
 var_103 . 1 = 29999
 var_104 . 1 = 29999
 func_dsplay 56
@@ -32013,6 +32013,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_103 . 2 < 25000 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<SF BLESS>" + var_42 + "\n" + var_blesslog
 var_103 . 2 = 29999
 var_104 . 2 = 29999
 func_dsplay 56
@@ -32039,6 +32040,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_103 . 3 < 25000 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<SC BLESS>" + var_42 + "\n" + var_blesslog
 var_103 . 3 = 29999
 var_104 . 3 = 29999
 var_mahobless = 6 - ( var_112 . 17 / 60 )
@@ -32066,6 +32068,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_570 = 0 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<MAGIC BLESS:Heal>" + var_42 + "\n" + var_blesslog
 var_570 = 1999
 var_571 = 1999
 var_132 - = 1
@@ -32094,6 +32097,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_570 = 0 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<MAGIC BLESS:PearlHeal>" + var_42 + "\n" + var_blesslog
 var_570 = 1999
 var_571 = 1999
 var_132 - = 1
@@ -32122,6 +32126,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_570 = 0 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<MAGIC BLESS:Cure>" + var_42 + "\n" + var_blesslog
 var_570 = 1999
 var_571 = 1999
 var_132 - = 1
@@ -32150,6 +32155,7 @@ if@hsp var_180 = var_42 {
 if@hsp var_132 > 15 {
 if@hsp var_74 = 1 {
 if@hsp var_570 = 0 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<MAGIC BLESS:MagicSight>" + var_42 + "\n" + var_blesslog
 var_570 = 1999
 var_571 = 1999
 var_132 - = 1
@@ -32181,6 +32187,7 @@ var_433 - = 6
 if@hsp var_180 = var_42 {
 if@hsp var_74 = 1 {
 if@hsp var_570 = 0 {
+var_blesslog = "" + var_227 . var_61 + ":" + "<MAGIC BLESS:Resurrection>" + var_42 + "\n" + var_blesslog
 var_570 = 1999
 var_571 = 1999
 var_278 = "MAGIC BLESS:Resurrection"
@@ -32213,6 +32220,7 @@ var_634 = 1
 var_433 + = 4
 str@hsp var_42
 strmid@hsp var_42, var_51, var_433, 6
+var_blesslog = "" + var_227 . var_61 + ":" + "<XX BLESS>" + var_42 + "\n" + var_blesslog
 int@hsp var_42
 var_433 + = 6
 var_669 = 0
@@ -35884,7 +35892,6 @@ dim@hsp var_logy, 30
 dim@hsp var_farmitem, 32, 10
 dim@hsp var_pharmabox, 60, 4
 dim@hsp var_pharmaset, 4
-var_pharmaselect = 99
 return@hsp
 *label_850
 alloc@hsp var_268, 4096
@@ -37796,7 +37803,7 @@ objmode@hsp 0, 0
 objsize@hsp 192 * var_39 . 44, 32
 pos@hsp 40 * var_39 . 44, 223 * var_39 . 44
 strlen@hsp var_num1, var_174
-var_num1 = 64 - var_num1
+var_num1 = 64 - var_num1 - 1
 input@hsp var_146, 192 * var_39 . 44, 32, var_num1
 gsel@hsp 5
 return@hsp
@@ -37830,7 +37837,7 @@ objmode@hsp 0, 0
 objsize@hsp 192 * var_39 . 44, 32
 pos@hsp 40 * var_39 . 44, 223 * var_39 . 44
 strlen@hsp var_num1, var_174
-var_num1 = 64 - var_num1
+var_num1 = 64 - var_num1 - 1
 input@hsp var_146, 192 * var_39 . 44, 32, var_num1
 gsel@hsp 5
 return@hsp
@@ -44641,18 +44648,14 @@ if@hsp var_80 . 1 = 1 {
 font@hsp "ＭＳ ゴシック", 14, 0
 }
 }
-if@hsp var_39 . 62 = 0 {
-notesel@hsp var_47
-}
-if@hsp var_39 . 62 = 1 {
-notesel@hsp var_49
-}
+if@hsp var_39 . 62 = 0 : notesel@hsp var_47
+if@hsp var_39 . 62 = 1 : notesel@hsp var_49
+if@hsp var_39 . 62 = 2 : notesel@hsp var_blesslog
 int@hsp var_41
 notemax@hsp var_41
+if@hsp var_41 > 11 : var_41 = 11
 if@hsp var_39 . 100 = 1 {
-if@hsp var_41 > 0 {
-var_41 = 5
-}
+if@hsp var_41 > 5 : var_41 = 5
 }
 repeat@hsp var_41
 str@hsp var_42
@@ -51511,7 +51514,7 @@ if@hsp var_184 = 21 : var_133 - = ( var_94 . var_142 / 8 )
 var_arts6 - = 1
 }
 }
-if@hsp ( var_arts6 < 1 ) & ( var_340 = 0 ) : var_artsend = 0
+if@hsp ( var_arts6 < 1 ) & ( var_340 = 0 ) : var_artsend = 1
 }
 if@hsp ( var_arts = 10 ) & ( var_arts11 = 1 ) {
 if@hsp var_arts6 > 0 {
@@ -56445,7 +56448,7 @@ return@hsp
 *label_farm
 var_farmcell = 99
 if@hsp ( var_298 = 1 ) & ( var_144 = 1 ) {
-if@hsp var_farmbox = 1 : gosub@hsp * label_farm_box
+if@hsp var_farmbox = 1 : goto@hsp * label_farm_box
 if@hsp ( var_farmbox = 0 ) & ( var_225 + 16 > 64 ) & ( var_225 + 16 < 192 ) & ( var_226 + 16 > 128 ) & ( var_226 + 16 < 192 ) {
 var_farmx = 0
 var_farmy = 0
@@ -56560,10 +56563,10 @@ if@hsp ( var_96 . var_num3 > 230 ) : gcopy@hsp 2, ( ( var_96 . var_num3 - 231 ) 
 if@hsp var_pharmaselect = var_target : gcopy@hsp 2, 144 + ( ( var_370 / 4 ) * 16 ), 400, 16, 16
 color@hsp 255, 255, 0
 mes@hsp "" + var_pharmabox . var_target . 3 + ""
-if@hsp var_pharmabox . var_target . 2 > 0 {
+if@hsp var_pharmabox . var_target . 1 > 0 {
 pos@hsp ( var_num1 * 16 ) + 102, ( var_num2 * 16 ) + 132
 color@hsp 128, 255, 255
-mes@hsp "" + var_pharmabox . var_target . 2 + ""
+mes@hsp "" + var_pharmabox . var_target . 1 + ""
 }
 color@hsp 255, 255, 255
 if@hsp ( var_186 > ( var_num1 * 16 + 94 ) ) & ( var_186 < ( var_num1 * 16 + 110 ) ) {
@@ -56674,10 +56677,10 @@ if@hsp ( var_96 . var_num3 > 110 ) & ( var_96 . var_num3 < 231 ) : gcopy@hsp 2, 
 if@hsp ( var_96 . var_num3 > 230 ) : gcopy@hsp 2, ( ( var_96 . var_num3 - 231 ) * 16 ), 848, 16, 16
 color@hsp 255, 255, 0
 mes@hsp "" + var_pharmabox . var_num1 . 3 + ""
-if@hsp var_pharmabox . var_num1 . 2 > 0 {
+if@hsp var_pharmabox . var_num1 . 1 > 0 {
 pos@hsp ( cnt@hsp * 22 + 122 ), 106
 color@hsp 128, 255, 255
-mes@hsp "" + var_pharmabox . var_num1 . 2 + ""
+mes@hsp "" + var_pharmabox . var_num1 . 1 + ""
 }
 color@hsp 255, 255, 255
 }
@@ -56690,9 +56693,9 @@ if@hsp ( var_187 > 98 ) & ( var_187 < 114 ) {
 if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaselect ! 99 ) {
 var_pharmaset . cnt@hsp = var_pharmaselect
 var_pharmaselect = 99
+func_dsplay 21
 var_167 = 0
 var_175 = 7
-func_dsplay 21
 }
 if@hsp ( var_167 = 1 ) & ( var_175 = 0 ) & ( var_pharmaset . cnt@hsp ! 99 ) {
 var_pharmaset . cnt@hsp = 99
@@ -56703,19 +56706,32 @@ func_dsplay 21
 }
 }
 loop@hsp
-boxf@hsp 210, 98, 244, 116
+var_num1 = 0
+if@hsp ( var_186 > 210 ) & ( var_186 < 232 ) & ( var_187 > 98 ) & ( var_187 < 112 ) & ( var_167 = 1 ) {
+if@hsp var_175 = 0 {
+gosub@hsp * label_farm_pharmacy
+var_167 = 0
+var_175 = 15
+}
+var_num1 = 1
+color@hsp 100, 100, 100
+}
+boxf@hsp 210, 98, 232, 112
 color@hsp 0, 0, 0
-boxf@hsp 211, 99, 243, 115
+boxf@hsp 211, 99, 231, 111
 color@hsp 255, 255, 255
+if@hsp var_num1 = 1 : color@hsp 100, 100, 100
 pos@hsp 212, 100
 mes@hsp "製薬"
+color@hsp 255, 255, 255
 var_num1 = 0
 repeat@hsp
 if@hsp var_pharmabox . var_num1 . 0 = 0 {
 var_num2 = var_num1 + 1
-if@hsp var_pharmabox . var_num2 ! 0 {
+if@hsp var_pharmabox . var_num2 . 0 > 0 {
 repeat@hsp 4
 var_pharmabox . var_num1 . cnt@hsp = var_pharmabox . var_num2 . cnt@hsp
+var_pharmabox . var_num2 . cnt@hsp = 0
 if@hsp var_pharmaset . cnt@hsp = var_num2 : var_pharmaset . cnt@hsp = var_num1
 loop@hsp
 var_num1 = 0
@@ -56723,6 +56739,126 @@ continue@hsp
 }
 }
 var_num1 + = 1
-if@hsp var_num1 = 59 : break@hsp
+if@hsp var_num1 > 58 : break@hsp
 loop@hsp
+return@hsp
+*label_farm_pharmacy
+if@hsp ( var_pharmaset . 0 = 99 ) {
+repeat@hsp 60
+if@hsp ( var_pharmabox . cnt@hsp . 0 = 145 ) & ( var_pharmabox . cnt@hsp . 1 = 0 ) {
+var_pharmaset . 0 = cnt@hsp
+break@hsp
+}
+loop@hsp
+}
+if@hsp ( var_pharmaset . 0 = 99 ) & ( var_101 . 145 > var_68 ) {
+var_278 = "　　　お金が足りません。"
+var_279 = 15
+func_dsplay 14
+return@hsp
+}
+var_num1 = 0
+var_num2 = 0
+var_num3 = 0
+var_flag = 0
+repeat@hsp 4
+var_target = var_pharmaset . cnt@hsp
+if@hsp ( cnt@hsp = 0 ) | ( var_target = 99 ) : continue@hsp
+var_61 = var_pharmabox . var_target . 0
+if@hsp var_93 . var_61 = 9 {
+var_num1 + = ( var_91 . var_61 ) + var_pharmabox . var_target . 1
+var_num2 + = ( var_92 . var_61 ) + var_pharmabox . var_target . 1
+var_num3 + = ( var_94 . var_61 ) + var_pharmabox . var_target . 1
+if@hsp var_61 = 178 {
+var_num1 = var_num1 * 2
+var_num2 = var_num2 * 2
+var_num3 = var_num3 * 2
+}
+if@hsp ( var_flag = 0 ) & ( var_61 = 327 ) {
+var_flag = 327
+var_num3 + = ( var_94 . var_61 ) * var_pharmabox . var_target . 1
+}
+}
+loop@hsp
+if@hsp var_num1 + var_num2 + var_num3 = 0 {
+var_278 = "　　薬の材料を入れましょう"
+var_279 = 15
+func_dsplay 14
+return@hsp
+}
+if@hsp var_num1 + var_num2 + var_num3 > 0 {
+var_61 = 397
+if@hsp var_flag = 0 {
+if@hsp ( var_num1 > 0 ) & ( var_num2 = 0 ) & ( var_num3 = 0 ) : var_61 = 7		
+if@hsp ( var_num1 > 5 ) & ( var_num2 = 0 ) & ( var_num3 = 0 ) : var_61 = 6		
+if@hsp ( var_num1 > 0 ) & ( var_num2 = 0 ) & ( var_num3 > 0 ) : var_61 = 398	
+if@hsp ( var_num1 = 0 ) & ( var_num2 > 0 ) & ( var_num3 = 0 ) : var_61 = 8		
+if@hsp ( var_num1 = 0 ) & ( var_num2 > 0 ) & ( var_num3 > 0 ) : var_61 = 147	
+if@hsp ( var_num1 = 0 ) & ( var_num2 = 0 ) & ( var_num3 > 5 ) : var_61 = 327	
+if@hsp ( var_num1 > 5 ) & ( var_num2 = 0 ) & ( var_num3 > 5 ) : var_61 = 107	
+if@hsp ( var_num1 = 0 ) & ( var_num2 > 5 ) & ( var_num3 > 5 ) : var_61 = 108	
+}
+if@hsp var_flag = 327 {
+if@hsp ( var_num1 = 0 ) & ( var_num2 = 0 ) & ( var_num3 > 0 ) : var_61 = 328	
+}
+var_count = 0
+if@hsp var_61 = 397 {
+var_count = var_num1 + var_num2 + var_num3
+}
+if@hsp ( var_61 = 6 ) & ( var_num1 > 6 ) : var_count + = 1
+if@hsp ( var_61 = 6 ) & ( var_num1 > 11 ) : var_count + = 1
+if@hsp ( var_61 = 8 ) & ( var_num2 > 2 ) : var_count + = 1
+if@hsp ( var_61 = 8 ) & ( var_num2 > 5 ) : var_count + = 1
+if@hsp ( var_61 = 8 ) & ( var_num2 > 8 ) : var_count + = 1
+if@hsp ( var_61 = 8 ) & ( var_num2 > 11 ) : var_count + = 1
+if@hsp ( var_61 = 107 ) & ( var_num1 > 7 ) : var_count + = 1
+if@hsp ( var_61 = 147 ) & ( var_num2 > 7 ) : var_count + = 1
+if@hsp ( var_61 = 327 ) & ( var_num3 > 6 ) : var_count + = 1
+if@hsp ( var_61 = 327 ) & ( var_num3 > 9 ) : var_count + = 1
+if@hsp ( var_61 = 328 ) & ( var_num3 > 10 ) : var_count + = 1
+if@hsp ( var_61 = 328 ) & ( var_num3 > 20 ) : var_count + = 1
+var_target = 99
+repeat@hsp 60
+if@hsp ( var_pharmabox . cnt@hsp . 0 = var_61 ) & ( var_pharmabox . cnt@hsp . 1 = var_count ) {
+var_target = cnt@hsp
+break@hsp
+}
+loop@hsp
+if@hsp var_target = 99 {
+repeat@hsp 60
+if@hsp var_pharmabox . cnt@hsp . 0 = 0 : var_target = cnt@hsp : break@hsp
+loop@hsp
+}
+if@hsp var_target = 99 {
+var_278 = "ボックスの空きがありません。"
+var_279 = 15
+func_dsplay 14
+return@hsp
+}
+var_pharmabox . var_target . 0 = var_61
+var_pharmabox . var_target . 1 = var_count
+var_pharmabox . var_target . 2 = 0
+var_pharmabox . var_target . 3 + = 1
+repeat@hsp 4
+if@hsp var_pharmaset . cnt@hsp = 99 {
+if@hsp cnt@hsp = 0 : var_68 - = var_101 . 145
+continue@hsp
+}
+var_target = var_pharmaset . cnt@hsp
+var_61 = var_pharmabox . var_target . 0
+if@hsp ( var_61 ! 145 ) & ( var_93 . var_61 ! 9 ) : continue@hsp
+var_pharmabox . var_target . 3 - = 1
+if@hsp var_pharmabox . var_target . 3 < 1 {
+var_pharmabox . var_target . 0 = 0
+var_pharmabox . var_target . 1 = 0
+var_pharmabox . var_target . 2 = 0
+var_pharmabox . var_target . 3 = 0
+if@hsp var_pharmaselect = var_target : var_pharmaselect = 99
+repeat@hsp 4
+if@hsp var_pharmaset . cnt@hsp = var_target : var_pharmaset . cnt@hsp = 99
+loop@hsp
+}
+loop@hsp
+func_dsplay 11
+}
 return@hsp
